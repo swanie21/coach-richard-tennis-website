@@ -186,7 +186,7 @@ h1{font-size:40px}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:700px){
+@media (max-width:855px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -211,14 +211,13 @@ h1{font-size:40px}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:700px){nav ul a::before{display:none}}
+@media (max-width:855px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:82px}}
 nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
 footer{width:100%}
 main{padding-top:126px}
-@media (max-width:700px){main{padding-top:124px}}
-@media (min-width:701px) and (max-width:855px){main{padding-top:180px}}
+@media (max-width:855px){main{padding-top:124px}}
 </style>
 <script>
 try{history.scrollRestoration='manual';}catch(e){}
@@ -349,7 +348,7 @@ document.querySelectorAll('.vwrap').forEach(function(w){
 </script>
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:700px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});

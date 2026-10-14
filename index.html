@@ -89,7 +89,7 @@ footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:700px){
+@media (max-width:855px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -114,7 +114,7 @@ footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:700px){nav ul a::before{display:none}}
+@media (max-width:855px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:17px}}
 @media (max-width:1024px){main{flex-direction:column}.ball-wrap{position:relative;right:auto;bottom:auto;align-self:flex-end;flex:none;height:112px;margin:16px 0 0}}
 @media (max-width:700px){.hero{margin:0;padding-bottom:0}.ball-wrap{margin-top:8px;transform-origin:100% 0}}
@@ -243,7 +243,7 @@ window.addEventListener('pagehide',toTop);
 
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:700px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});
