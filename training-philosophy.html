@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training Philosophy | Coach Richard Tennis Website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap">
+<style>
+:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f4f7f2;--ball:#acdf77;--ink:#10201a;--paper:#f4f7f2;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body{background:#fff;color:#10201a;font-family:"Figtree",system-ui,sans-serif;overflow-x:hidden}
+
+.court{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+
+.overlay{position:fixed;inset:0;z-index:1;background:rgba(16,32,26,.78);pointer-events:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;   padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px;   background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.brand{font:800 1.15rem/1 "Bricolage Grotesque",sans-serif;color:var(--paper);text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;line-height:0}
+.logo{width:60px;height:46px;display:block}
+nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(14px,2.5vw,32px);list-style:none;margin:0;padding:0}
+nav ul a{position:relative;isolation:isolate;overflow:hidden;display:inline-block;color:#000;text-decoration:none;font-weight:600;padding:12px}
+nav ul a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:-1;background:var(--ball);transform:translateY(100%);transition:transform .3s ease}
+nav ul a:hover::before,nav ul a:focus-visible::before{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){nav ul a::before{transition:none}}
+a:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+nav a:focus-visible{outline-color:#000}
+
+main{position:relative;z-index:5;flex:1 0 auto;display:flex;padding:90px clamp(20px,6vw,96px) 40px}
+.hero{max-width:40rem;margin:auto 0;padding:clamp(20px,3vw,36px)}
+h1{font:800 clamp(1.8rem,7vw,4.2rem)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 18px;white-space:nowrap;letter-spacing:-.02em}
+p{font-size:1rem;line-height:1.6;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-width:9rem;padding:13px 28px;border-radius:999px;
+  font-weight:600;font-size:1rem;color:var(--paper);text-decoration:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 20px rgba(0,0,0,.25);
+  backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);
+  transition:border-color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(172,223,119,.4),rgba(172,223,119,.12));opacity:0;transition:opacity .3s ease}
+.btn:hover,.btn:focus-visible{border-color:var(--ball)}
+.btn:hover::before,.btn:focus-visible::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before{transition:none}}
+
+footer{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;
+  padding:20px clamp(16px,4vw,48px) calc(20px + env(safe-area-inset-bottom,0px));
+  background:#f4f7f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
+footer p{margin:0;font-size:.9rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+footer p.credits{text-align:right}
+footer span{display:flex;align-items:center;gap:8px}
+footer p.credits span{justify-content:flex-end}
+footer svg{width:18px;height:18px;flex:none;stroke:#000;fill:none}
+footer svg rect,footer svg path[d^="M22"]{fill:#acdf77}
+footer a{color:#000;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s ease}
+@media (prefers-reduced-motion:reduce){footer a{transition:none}}
+footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
+
+/* bouncing ball */
+.ball-wrap{position:absolute;right:clamp(16px,6vw,90px);bottom:clamp(16px,6vh,60px);width:96px;height:200px;z-index:6;pointer-events:none}
+.ball{position:absolute;left:0;bottom:12px;width:96px;height:96px;transform-origin:50% 100%;animation:bounce 1.3s infinite}
+.shadow{position:absolute;left:8px;bottom:0;width:80px;height:14px;border-radius:50%;background:rgba(0,0,0,.4);animation:shadow 1.3s infinite}
+@keyframes bounce{
+  0%{transform:translateY(-100px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  47%{transform:translateY(0) scale(1,1)}
+  50%{transform:translateY(0) scale(1.18,.78);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  53%{transform:translateY(0) scale(1,1);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  100%{transform:translateY(-100px) scale(1,1)}
+}
+.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 1.3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shadow{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.1);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.ball,.shadow,.spin{animation:none}.ball{transform:translateY(-30px)}}
+
+@media (max-width:560px){
+  footer p.credits{text-align:left}
+  footer p.credits span{justify-content:flex-start}
+  nav{flex-direction:column;align-items:flex-start;gap:8px}
+  nav ul{gap:4px 14px}
+  nav ul a{font-size:.9rem}
+  .ball-wrap{transform:scale(.7);transform-origin:100% 100%}
+}
+
+nav ul a[aria-current="page"]::before{transform:translateY(0)}
+main{display:block;flex:1 0 auto;padding:110px clamp(20px,6vw,96px) 56px}
+.wrap{max-width:80rem;margin:0 auto}
+.intro{max-width:46rem;margin-bottom:40px}
+h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
+.card:hover{border-color:#acdf77}
+.photo{aspect-ratio:16/10;background:#173026}
+.photo svg{display:block;width:100%;height:100%}
+.body{padding:18px 20px 22px}
+.card h3{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font:800 1.15rem/1.2 "Bricolage Grotesque",sans-serif}
+.n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#acdf77;color:#10201a;font-size:.9rem}
+.card p{margin:0;font-size:.95rem;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+.top{display:grid;grid-template-columns:2fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:40px}
+.top .intro{max-width:none;margin:0}
+.flyer{margin:0;width:100%;max-width:340px;justify-self:end;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
+.flyer img{display:block;width:100%;height:auto}
+@media (max-width:800px){.top{grid-template-columns:1fr}.flyer{justify-self:start}}
+
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;padding:clamp(32px,5vw,56px) 0;margin-bottom:0}
+.detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.detail p{font-size:1.05rem;line-height:1.65;margin:0 0 16px}
+.detail p:last-child{margin-bottom:0}
+.what{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
+@media (max-width:640px){.detail{grid-template-columns:1fr}}
+.grid-title{margin:0 0 20px;padding-top:clamp(24px,4vw,48px);font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+
+main{display:block;flex:1 0 auto;padding:110px clamp(20px,6vw,96px) 56px}
+.wrap{max-width:80rem;margin:0 auto}
+h1{white-space:normal;font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 18px}
+.lead{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.6;max-width:46rem;margin:0}
+.hero-y{padding-bottom:clamp(28px,5vw,56px);border-bottom:1px solid rgba(16,32,26,.15)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:clamp(20px,4vw,56px);padding:clamp(28px,4.5vw,52px) 0;border-bottom:1px solid rgba(16,32,26,.15)}
+.row h2{margin:0;font:800 1.5rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.row .txt p{font-size:1.05rem;line-height:1.7;margin:0 0 16px;max-width:44rem}
+.row .txt p:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.chip{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:12px 18px;line-height:1.3}
+.chip b{display:block;font:800 1.5rem/1.1 "Bricolage Grotesque",sans-serif}
+.chip span{font-size:.9rem}
+.chip.g{border-left:5px solid #acdf77}
+.txt a{color:#10201a;text-decoration:underline;text-decoration-color:#acdf77;text-decoration-thickness:2px;text-underline-offset:3px}
+.vids{padding-top:clamp(32px,5vw,56px)}
+.vids h2{margin:0 0 8px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.vids .sub{margin:0 0 24px;font-size:1.05rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.vid{margin:0;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;transition:border-color .3s}
+.vid:hover{border-color:#acdf77}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#10201a}
+.vid figcaption{padding:14px 18px;font:800 1.05rem/1.3 "Bricolage Grotesque",sans-serif}
+@media (max-width:800px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.vid{transition:none}}
+
+.session{padding-top:clamp(32px,5vw,56px)}
+.session h2{margin:0 0 24px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.carousel{position:relative;max-width:48rem;margin:0 auto}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:14px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start}
+.slide .vid{border-radius:14px}
+.nav-btn{z-index:3;position:absolute;top:calc((100% - 56px)/2);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(16,32,26,.2);background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;transition:background .3s}
+.nav-btn:hover{background:#acdf77}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-btn:disabled:hover{background:#fff}
+.nav-btn svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.prev{left:12px}.next{right:12px}
+.dots{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid #10201a;background:#fff;padding:0;cursor:pointer;transition:background .3s}
+.dot[aria-current="true"]{background:#acdf77}
+.nav-btn:focus-visible,.dot:focus-visible,.track:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.nav-btn,.dot{transition:none}}
+main{padding-bottom:100px}
+h1{font-size:40px}
+@media (max-width:700px){h1{font-size:32px}}
+.vwrap{position:relative}
+.vwrap::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s}
+.vwrap.playing::after{opacity:0}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:90px;height:90px;border-radius:50%;border:0;background:#acdf77;box-shadow:0 6px 20px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s,opacity .3s}
+.play-btn:hover{transform:translate(-50%,-50%) scale(1.08)}
+.play-btn svg{width:36px;height:36px;fill:#10201a;margin-left:5px}
+.play-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vwrap.playing .play-btn{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.play-btn,.vwrap::after{transition:none}}
+.hero-y{border-bottom:0;padding-bottom:clamp(24px,4vw,40px)}
+.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;counter-reset:n}
+.pcards .row{display:block;max-width:none;margin:0;padding:clamp(22px,3vw,32px);background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;transition:border-color .3s}
+.pcards .row:hover{border-color:#acdf77}
+.pcards .row:nth-child(n+5){grid-column:1/-1}
+.pcards .row h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:800 1.35rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
+.pcards .row h2::before{counter-increment:n;content:counter(n);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#acdf77;color:#10201a;font-size:1rem}
+.pcards .txt p{font-size:1rem;line-height:1.65;margin:0 0 14px;max-width:none}
+.pcards .txt p:last-child{margin-bottom:0}
+@media (max-width:800px){.pcards{grid-template-columns:1fr}.pcards .row:nth-child(n+5){grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.pcards .row{transition:none}}
+.lead{font-size:20px}
+
+/* mobile menu */
+.nav-toggle,.nav-backdrop{display:none}
+@media (max-width:700px){
+  nav{flex-direction:row;align-items:center;gap:16px}
+  .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+  .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
+  .nav-toggle span:nth-child(1){top:13px}
+  .nav-toggle span:nth-child(2){top:20px}
+  .nav-toggle span:nth-child(3){top:27px}
+  nav.open .nav-toggle span:nth-child(1){top:20px;transform:rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0;transform:scaleX(0)}
+  nav.open .nav-toggle span:nth-child(3){top:20px;transform:rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:3px solid #000;outline-offset:2px}
+  .nav-backdrop{display:block;position:fixed;inset:0;z-index:1;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  nav.open .nav-backdrop{opacity:1;visibility:visible;transition:opacity .35s ease}
+  nav ul{position:fixed;top:0;right:0;bottom:0;z-index:2;width:min(82vw,320px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;padding:96px 28px 32px;background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.25);overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s linear .4s}
+  nav.open ul{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s}
+  nav ul li{opacity:0;transform:translateX(24px);transition:opacity .3s ease,transform .3s ease}
+  nav.open ul li{opacity:1;transform:none}
+  nav.open ul li:nth-child(1){transition-delay:.12s}
+  nav.open ul li:nth-child(2){transition-delay:.18s}
+  nav.open ul li:nth-child(3){transition-delay:.24s}
+  nav.open ul li:nth-child(4){transition-delay:.30s}
+  nav ul li+li{border-top:1px solid rgba(16,32,26,.12)}
+  nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
+@media (max-width:700px){nav ul a::before{display:none}}
+@media (max-width:700px){main{padding-bottom:82px}}
+nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
+@media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
+footer{width:100%}
+main{padding-top:126px}
+@media (max-width:700px){main{padding-top:124px}}
+@media (min-width:701px) and (max-width:855px){main{padding-top:180px}}
+</style>
+<script>
+try{history.scrollRestoration='manual';}catch(e){}
+function toTop(){window.scrollTo(0,0);}
+toTop();
+document.addEventListener('DOMContentLoaded',toTop);
+window.addEventListener('load',function(){toTop();setTimeout(toTop,0);});
+window.addEventListener('pageshow',toTop);
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a)return;
+  var h=a.getAttribute('href');
+  if(!h||h.charAt(0)==='#')return;
+  toTop();
+  try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(x){}
+  try{window.parent.scrollTo(0,0);}catch(x){}
+},true);
+window.addEventListener('pagehide',toTop);
+</script>
+</head>
+<body>
+
+
+
+<nav aria-label="Main">
+  <a class="brand" href="index.html" aria-label="RB home">
+    <svg class="logo" viewBox="0 0 130 100" aria-hidden="true">
+      <defs><clipPath id="lc"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+      <g fill="none" stroke-linecap="round" stroke-width="6"><line x1="8" y1="32" x2="30" y2="32" stroke="#acdf77"/><line x1="0" y1="50" x2="24" y2="50" stroke="#10201a"/><line x1="10" y1="68" x2="30" y2="68" stroke="#acdf77"/></g>
+      <g transform="translate(32 0)">
+        <g transform="rotate(30 50 50)">
+          <circle cx="50" cy="50" r="46" fill="#acdf77" stroke="#10201a" stroke-width="4"/>
+          <g clip-path="url(#lc)" fill="none" stroke="#fbfdf0" stroke-width="4" stroke-linecap="round">
+            <path d="M-5 18 C28 30 28 70 -5 82"/>
+            <path d="M105 18 C72 30 72 70 105 82"/>
+          </g>
+        </g>
+        <text x="50" y="66" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',Impact,sans-serif" font-style="italic" font-weight="800" font-size="46" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#10201a">RB</text>
+      </g>
+    </svg>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <ul id="nav-menu">
+    <li><a href="#" aria-current="page">Training Philosophy</a></li>
+    <li><a href="youth-tennis-program.html">Youth Tennis Program</a></li>
+    <li><a href="movement-assessment.html">Movement Assessment</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="hero-y">
+      <h1>Training Philosophy</h1>
+      <p class="lead">Highly structured, specific and relevant. Teaching the science gives it relevancy in how the brain organizes motor patterns it learns. A movement done for the sake of moving, or just because a coach says to do it that way, doesn’t build a strong motor pattern.</p>
+    </header>
+    <div class="pcards">
+    <section class="row"><h2>Targeted and individualized</h2><div class="txt"><p>Specifically, motor control weaknesses are targeted, and its performance monitored. Strengths are built mentally and physically, finding and installing comprehensive, individualized workouts that are understood and accepted.</p></div></section>
+    <section class="row"><h2>Movement before strength</h2><div class="txt"><p>At the early age, priority is movement, not strength. Movement quality, coordination, and shaping perfect posture is the approach.</p><p>Learning efficient movement by stabilizing correct posture and head position becomes the priority.</p></div></section>
+    <section class="row"><h2>Posture and the loaded carry</h2><div class="txt"><p>Posture positions show how a person organizes around gravity, uncertainty, load, and movement. I use a loaded carry to strengthen posture. The carry flushes out asymmetry, reinforcing proper stride mechanics. It strengthens muscles next to the bone, producing a core stiffness with bracing and braking abilities necessary for storing the power transfer. Also grip strength is exposed, which is strongly correlated with overall athletic performance.</p><p>Kids actually respond well to resistance training — it builds bone density, injury resilience, and movement quality. Training posture endurance is important during the growth spurt when posture tends to collapse due to posture, emotion, breathing, fatigue, and threats.</p></div></section>
+    <section class="row"><h2>Variable sandbag training is a key</h2><div class="txt"><p>Kids in this age group also respond well to this resistance training. It uses a shifting, unstable load, unlike fixed weights, creating key benefits. The sand shifts as you move, forcing stabilizer muscles (core, shoulders, hips) to constantly adjust. You recruit more muscle fibers per rep than with a barbell.</p><p>Sandbags are uncomfortable and unpredictable, building mental toughness. It is often regarded as safer than traditional barbell lifting because the soft nature of the bag reduces the risk of injury. If dropped its shifting weight forces the engagement of stabilizing muscles controlling the imbalance.</p></div></section>
+    <section class="row"><h2>Speed and quickness</h2><div class="txt"><p>The goal is movement quality over raw speed. Understanding how to transfer ground force. Concentrating on acceleration, deceleration, and most important, landing the movement.</p><p>All my workouts consist of motor unit recruitment. This neuro activation is vital for the mind body connection. Exercising cognitive recognition understanding both eyes and ears feed information. For athletes, balance, spatial orientation, and quick reflexes are necessary to accomplish specific sport skills. Athletes with strong vestibular function show superior stability, agility, and reaction times, all key for performance and avoiding injuries. Proper vestibular processing strengthens motor coordination, gaze stabilization, and cognitive functions. Tailored movements are designed to improve balance, and enhance stability by retraining the brain to process inner ear signals effectively…. Gaze stability exercises and dynamic balance drills are taught and implemented.</p></div></section>
+    <section class="row"><h2>Tennis skill and strength training</h2><div class="txt"><p>Tennis skill practice and strength training is integrated within the sport movements. Strengthening the mechanics of the tennis kinetic sequence (the lower body generates power, the core transfers it, the arms deliver it). Students understanding these bio mechanics is priority in my training. Variable weight, medicine balls, plyo boxes, bands and flexibility awareness strengthen the tennis skillset.</p></div></section>
+    </div>
+    <section class="session" aria-labelledby="st">
+      <h2 id="st">What a training session would look like</h2>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Training session videos">
+        <div class="track" tabindex="0">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Strength &amp; Balance: Ankle">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/e38755aee99b.jpg" src="assets/696898e41330.mp4" aria-label="Strength &amp; Balance: Ankle"></video><button class="play-btn" type="button" aria-label="Play video: Strength &amp; Balance: Ankle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Strength &amp; Balance: Ankle</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Loaded Carry Squats">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/464e6f11ef0f.jpg" src="assets/e2349003732f.mp4" aria-label="Loaded Carry Squats"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry Squats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry Squats</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Loaded Carry">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/35a8f299b5d8.jpg" src="assets/46b85d75f92a.mp4" aria-label="Loaded Carry"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry</figcaption></figure>
+        </div>
+        </div>
+        <button class="nav-btn prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="nav-btn next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="dots"><button class="dot" type="button" aria-label="Go to video 1"></button><button class="dot" type="button" aria-label="Go to video 2"></button><button class="dot" type="button" aria-label="Go to video 3"></button></div>
+    </section>
+  </div>
+</main>
+
+
+<footer>
+  <p>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email: <a href="mailto:richbarv@gmail.com?subject=Tennis%20Lesson%20Outreach">richbarv@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Phone: <a href="tel:+18582129166">(858)-212-9166</a></span>
+  </p>
+  <p class="credits">
+    <span>&copy; 2026 Richard Barvinchak</span>
+    <span>Website designed &amp; built by Kirsten Barton</span>
+  </p>
+</footer>
+
+<script>
+document.addEventListener('play',function(e){
+  if(!(e.target instanceof HTMLVideoElement))return;
+  document.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause();});
+},true);
+(function(){
+  var track=document.querySelector('.track'),prev=document.querySelector('.prev'),next=document.querySelector('.next'),
+      dots=[].slice.call(document.querySelectorAll('.dot')),slides=track.children,cur=0;
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth});}
+  function sync(){
+    var i=Math.round(track.scrollLeft/track.clientWidth);
+    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    dots.forEach(function(d,n){d.setAttribute('aria-current',n===i?'true':'false');});
+    if(i!==cur){var v=slides[cur].querySelector('video');if(v&&!v.paused)v.pause();cur=i;}
+  }
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  dots.forEach(function(d,n){d.addEventListener('click',function(){go(n);});});
+  track.addEventListener('scroll',function(){window.requestAnimationFrame(sync);});
+  window.addEventListener('resize',function(){track.scrollTo({left:cur*track.clientWidth,behavior:'auto'});});
+  sync();
+})();
+document.querySelectorAll('.vwrap').forEach(function(w){
+  var v=w.querySelector('video'),b=w.querySelector('.play-btn');
+  b.addEventListener('click',function(){v.play();});
+  v.addEventListener('play',function(){w.classList.add('playing');});
+  ['pause','ended'].forEach(function(ev){v.addEventListener(ev,function(){w.classList.remove('playing');});});
+});
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:700px)');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+  bd.addEventListener('click',function(){set(false);});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus();}});
+  mq.addEventListener('change',function(e){if(!e.matches)set(false);});
+})();
+</script>
+</body>
+</html>

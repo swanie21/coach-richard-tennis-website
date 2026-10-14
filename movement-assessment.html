@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Movement Assessment | Coach Richard Tennis Website</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap">
+<style>
+:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f4f7f2;--ball:#acdf77;--ink:#10201a;--paper:#f4f7f2;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body{background:#fff;color:#10201a;font-family:"Figtree",system-ui,sans-serif;overflow-x:hidden}
+
+.court{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+
+.overlay{position:fixed;inset:0;z-index:1;background:rgba(16,32,26,.78);pointer-events:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;   padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px;   background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.brand{font:800 1.15rem/1 "Bricolage Grotesque",sans-serif;color:var(--paper);text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;line-height:0}
+.logo{width:60px;height:46px;display:block}
+nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(14px,2.5vw,32px);list-style:none;margin:0;padding:0}
+nav ul a{position:relative;isolation:isolate;overflow:hidden;display:inline-block;color:#000;text-decoration:none;font-weight:600;padding:12px}
+nav ul a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:-1;background:var(--ball);transform:translateY(100%);transition:transform .3s ease}
+nav ul a:hover::before,nav ul a:focus-visible::before{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){nav ul a::before{transition:none}}
+a:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+nav a:focus-visible{outline-color:#000}
+
+main{position:relative;z-index:5;flex:1 0 auto;display:flex;padding:90px clamp(20px,6vw,96px) 40px}
+.hero{max-width:40rem;margin:auto 0;padding:clamp(20px,3vw,36px)}
+h1{font:800 clamp(1.8rem,7vw,4.2rem)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 18px;white-space:nowrap;letter-spacing:-.02em}
+p{font-size:1rem;line-height:1.6;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-width:9rem;padding:13px 28px;border-radius:999px;
+  font-weight:600;font-size:1rem;color:var(--paper);text-decoration:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 20px rgba(0,0,0,.25);
+  backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);
+  transition:border-color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(172,223,119,.4),rgba(172,223,119,.12));opacity:0;transition:opacity .3s ease}
+.btn:hover,.btn:focus-visible{border-color:var(--ball)}
+.btn:hover::before,.btn:focus-visible::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before{transition:none}}
+
+footer{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;
+  padding:20px clamp(16px,4vw,48px) calc(20px + env(safe-area-inset-bottom,0px));
+  background:#f4f7f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
+footer p{margin:0;font-size:.9rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+footer p.credits{text-align:right}
+footer span{display:flex;align-items:center;gap:8px}
+footer p.credits span{justify-content:flex-end}
+footer svg{width:18px;height:18px;flex:none;stroke:#000;fill:none}
+footer svg rect,footer svg path[d^="M22"]{fill:#acdf77}
+footer a{color:#000;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .3s ease}
+@media (prefers-reduced-motion:reduce){footer a{transition:none}}
+footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
+
+/* bouncing ball */
+.ball-wrap{position:absolute;right:clamp(16px,6vw,90px);bottom:clamp(16px,6vh,60px);width:96px;height:200px;z-index:6;pointer-events:none}
+.ball{position:absolute;left:0;bottom:12px;width:96px;height:96px;transform-origin:50% 100%;animation:bounce 1.3s infinite}
+.shadow{position:absolute;left:8px;bottom:0;width:80px;height:14px;border-radius:50%;background:rgba(0,0,0,.4);animation:shadow 1.3s infinite}
+@keyframes bounce{
+  0%{transform:translateY(-100px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  47%{transform:translateY(0) scale(1,1)}
+  50%{transform:translateY(0) scale(1.18,.78);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  53%{transform:translateY(0) scale(1,1);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  100%{transform:translateY(-100px) scale(1,1)}
+}
+.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 1.3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shadow{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.1);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.ball,.shadow,.spin{animation:none}.ball{transform:translateY(-30px)}}
+
+@media (max-width:560px){
+  footer p.credits{text-align:left}
+  footer p.credits span{justify-content:flex-start}
+  nav{flex-direction:column;align-items:flex-start;gap:8px}
+  nav ul{gap:4px 14px}
+  nav ul a{font-size:.9rem}
+  .ball-wrap{transform:scale(.7);transform-origin:100% 100%}
+}
+
+nav ul a[aria-current="page"]::before{transform:translateY(0)}
+main{display:block;flex:1 0 auto;padding:110px clamp(20px,6vw,96px) 56px}
+.wrap{max-width:80rem;margin:0 auto}
+.intro{max-width:46rem;margin-bottom:40px}
+h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
+.card:hover{border-color:#acdf77}
+.photo{aspect-ratio:16/10;background:#173026}
+.photo svg{display:block;width:100%;height:100%}
+.body{padding:18px 20px 22px}
+.card h3{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font:800 1.15rem/1.2 "Bricolage Grotesque",sans-serif}
+.n{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#acdf77;color:#10201a;font-size:.9rem}
+.card p{margin:0;font-size:.95rem;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+.top{display:grid;grid-template-columns:2fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:40px}
+.top .intro{max-width:none;margin:0}
+.flyer{margin:0;width:100%;max-width:340px;justify-self:end;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
+.flyer img{display:block;width:100%;height:auto}
+@media (max-width:800px){.top{grid-template-columns:1fr}.flyer{justify-self:start}}
+
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;padding:clamp(32px,5vw,56px) 0;margin-bottom:0}
+.detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.detail p{font-size:1.05rem;line-height:1.65;margin:0 0 16px}
+.detail p:last-child{margin-bottom:0}
+.what{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
+@media (max-width:640px){.detail{grid-template-columns:1fr}}
+.grid-title{margin:0 0 20px;padding-top:clamp(24px,4vw,48px);font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+main{padding-bottom:100px}
+h1{font-size:40px}
+@media (max-width:700px){h1{font-size:32px}}
+.intro p{text-wrap:pretty}
+
+/* mobile menu */
+.nav-toggle,.nav-backdrop{display:none}
+@media (max-width:700px){
+  nav{flex-direction:row;align-items:center;gap:16px}
+  .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+  .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
+  .nav-toggle span:nth-child(1){top:13px}
+  .nav-toggle span:nth-child(2){top:20px}
+  .nav-toggle span:nth-child(3){top:27px}
+  nav.open .nav-toggle span:nth-child(1){top:20px;transform:rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0;transform:scaleX(0)}
+  nav.open .nav-toggle span:nth-child(3){top:20px;transform:rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:3px solid #000;outline-offset:2px}
+  .nav-backdrop{display:block;position:fixed;inset:0;z-index:1;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  nav.open .nav-backdrop{opacity:1;visibility:visible;transition:opacity .35s ease}
+  nav ul{position:fixed;top:0;right:0;bottom:0;z-index:2;width:min(82vw,320px);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;padding:96px 28px 32px;background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.25);overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s linear .4s}
+  nav.open ul{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s}
+  nav ul li{opacity:0;transform:translateX(24px);transition:opacity .3s ease,transform .3s ease}
+  nav.open ul li{opacity:1;transform:none}
+  nav.open ul li:nth-child(1){transition-delay:.12s}
+  nav.open ul li:nth-child(2){transition-delay:.18s}
+  nav.open ul li:nth-child(3){transition-delay:.24s}
+  nav.open ul li:nth-child(4){transition-delay:.30s}
+  nav ul li+li{border-top:1px solid rgba(16,32,26,.12)}
+  nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
+@media (max-width:700px){nav ul a::before{display:none}}
+@media (max-width:700px){main{padding-bottom:82px}}
+nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
+@media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
+footer{width:100%}
+.grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:24px}
+.grid .card{flex:0 0 calc((100% - 72px)/4)}
+.card h3{font-size:1.25rem}
+.card p{font-size:1rem}
+@media (max-width:1200px){.grid .card{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:560px){.grid .card{flex-basis:100%}}
+@media (max-width:700px){main{padding-top:124px}}
+</style>
+<script>
+try{history.scrollRestoration='manual';}catch(e){}
+function toTop(){window.scrollTo(0,0);}
+toTop();
+document.addEventListener('DOMContentLoaded',toTop);
+window.addEventListener('load',function(){toTop();setTimeout(toTop,0);});
+window.addEventListener('pageshow',toTop);
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a)return;
+  var h=a.getAttribute('href');
+  if(!h||h.charAt(0)==='#')return;
+  toTop();
+  try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(x){}
+  try{window.parent.scrollTo(0,0);}catch(x){}
+},true);
+window.addEventListener('pagehide',toTop);
+</script>
+</head>
+<body>
+
+
+
+<nav aria-label="Main">
+  <a class="brand" href="index.html" aria-label="RB home">
+    <svg class="logo" viewBox="0 0 130 100" aria-hidden="true">
+      <defs><clipPath id="lc"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+      <g fill="none" stroke-linecap="round" stroke-width="6"><line x1="8" y1="32" x2="30" y2="32" stroke="#acdf77"/><line x1="0" y1="50" x2="24" y2="50" stroke="#10201a"/><line x1="10" y1="68" x2="30" y2="68" stroke="#acdf77"/></g>
+      <g transform="translate(32 0)">
+        <g transform="rotate(30 50 50)">
+          <circle cx="50" cy="50" r="46" fill="#acdf77" stroke="#10201a" stroke-width="4"/>
+          <g clip-path="url(#lc)" fill="none" stroke="#fbfdf0" stroke-width="4" stroke-linecap="round">
+            <path d="M-5 18 C28 30 28 70 -5 82"/>
+            <path d="M105 18 C72 30 72 70 105 82"/>
+          </g>
+        </g>
+        <text x="50" y="66" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',Impact,sans-serif" font-style="italic" font-weight="800" font-size="46" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#10201a">RB</text>
+      </g>
+    </svg>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+  <ul id="nav-menu">
+    <li><a href="training-philosophy.html">Training Philosophy</a></li>
+    <li><a href="youth-tennis-program.html">Youth Tennis Program</a></li>
+    <li><a href="#" aria-current="page">Movement Assessment</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="top">
+      <header class="intro">
+        <h1>The Functional Movement Screen (FMS)</h1>
+        <p>An effective biomechanical measurement is the Fundamental Movement Screen (FMS). A person’s ability to bend, balance, rotate, reach, and squat- the foundation of everyday life. When these movements are pain-free and unrestricted, they support a healthier, more active lifestyle. That’s why movement screening&nbsp;matters.</p>
+      </header>
+      <figure class="flyer"><img src="assets/a92b34b8200e.jpg" alt="Functional Movement Screen certified professional flyer for Richard Barvinchak: Get screened, correct your patterns, move better" width="630" height="810"></figure>
+    </div>
+    <section class="detail" aria-label="About the FMS assessment">
+      <div class="detail-main">
+        <h2>FMS Assessment</h2>
+        <p>A standardized way to spot movement hiccups before they become bigger problems and understanding why you move the way you do.</p>
+        <p>Screening fundamental movements allows pattern corrections resulting in faster and safer technical skillset learning. The screen identifies functional movement deficits related to proprioceptive, mobility and stability limitations.</p>
+        <p>Correct it with smart training, not guesswork. Natural development will welcome the help. Smooth movement makes skillset learning faster.</p>
+      </div>
+      <aside class="what">
+        <h2>What it is</h2>
+        <p>A 7‑test screen that scores movement and flags asymmetries, mobility limits, and control issues.</p>
+        <p>A test kit is used to score the movement. Scores go through an algorithm that recommends corrective exercises.</p>
+      </aside>
+    </section>
+    <h2 class="grid-title" id="fm-title">Fundamental Movements</h2>
+    <section class="grid" aria-labelledby="fm-title">
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Deep Squat"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M155 205H200M172 203L212 150L160 165L182 104M182 104L200 44"/><circle cx="166" cy="82" r="14" fill="#acdf77" stroke="none"/></g><line x1="150" y1="42" x2="262" y2="42" stroke="#f4f7f2" stroke-linecap="round" stroke-width="5"/></svg></div>
+        <div class="body"><h3><span class="n">1</span>Deep Squat</h3><p>Assesses hip, knee, and ankle mobility.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Hurdle Step"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M138 205H168M150 203L152 160L150 118L152 62M150 118L200 126L232 140L252 136"/><circle cx="154" cy="38" r="14" fill="#acdf77" stroke="none"/></g><g stroke="#f4f7f2" stroke-linecap="round" stroke-width="5" fill="none"><line x1="118" y1="64" x2="188" y2="64"/></g><g stroke="#f4f7f2" stroke-linecap="round" stroke-width="6"><line x1="245" y1="208" x2="245" y2="162"/><line x1="325" y1="208" x2="325" y2="162"/><line x1="245" y1="162" x2="325" y2="162"/></g></svg></div>
+        <div class="body"><h3><span class="n">2</span>Hurdle Step</h3><p>Tests locomotion and acceleration mechanics.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Inline Lunge"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M242 205H272M248 203L252 152L205 140M205 140L168 192L128 186L108 204M205 140L205 82"/><circle cx="205" cy="58" r="14" fill="#acdf77" stroke="none"/></g><rect x="90" y="207" width="210" height="6" rx="3" fill="#f4f7f2" fill-opacity=".5"/><line x1="190" y1="46" x2="188" y2="148" stroke="#f4f7f2" stroke-linecap="round" stroke-width="5"/></svg></div>
+        <div class="body"><h3><span class="n">3</span>Inline Lunge</h3><p>Evaluates torso, shoulder, hip, and ankle mobility/stability.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Shoulder Mobility"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M200 70L200 140M170 76L230 76M200 140L182 205M200 140L218 205M230 76L264 60L218 100M170 76L136 104L190 112"/><circle cx="200" cy="48" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
+        <div class="body"><h3><span class="n">4</span>Shoulder Mobility</h3><p>Assesses bilateral shoulder range of motion.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Active Straight Leg Raise"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M95 196L190 196M190 196L300 196L300 178M190 196L252 100L272 96"/><circle cx="74" cy="194" r="14" fill="#acdf77" stroke="none"/></g><path d="M292 186A110 110 0 0 0 264 108" fill="none" stroke="#f4f7f2" stroke-linecap="round" stroke-opacity=".45" stroke-width="3" stroke-dasharray="6 8"/></svg></div>
+        <div class="body"><h3><span class="n">5</span>Active Straight Leg Raise</h3><p>Tests core stability and hamstring flexibility.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Trunk Stability Push Up"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M140 205L140 142L305 192L308 205"/><circle cx="118" cy="130" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
+        <div class="body"><h3><span class="n">6</span>Trunk Stability Push Up</h3><p>Measures sagittal plane core stability.</p></div>
+      </article>
+      <article class="card">
+        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Rotary Stability"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M150 205L150 140L240 140L240 200L288 203M150 140L72 128M240 140L328 126"/><circle cx="126" cy="118" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
+        <div class="body"><h3><span class="n">7</span>Rotary Stability</h3><p>Evaluates multi-plane trunk stability.</p></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+
+<footer>
+  <p>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email: <a href="mailto:richbarv@gmail.com?subject=Tennis%20Lesson%20Outreach">richbarv@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Phone: <a href="tel:+18582129166">(858)-212-9166</a></span>
+  </p>
+  <p class="credits">
+    <span>&copy; 2026 Richard Barvinchak</span>
+    <span>Website designed &amp; built by Kirsten Barton</span>
+  </p>
+</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:700px)');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+  bd.addEventListener('click',function(){set(false);});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus();}});
+  mq.addEventListener('change',function(e){if(!e.matches)set(false);});
+})();
+</script>
+</body>
+</html>
