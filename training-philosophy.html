@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Training Philosophy | Coach Richard Tennis Website</title>
+<title>Shaping Perfect Posture | Coach Richard Tennis Website</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
 :root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f4f7f2;--ball:#acdf77;--ink:#10201a;--paper:#f4f7f2;
@@ -141,6 +141,14 @@ h1{white-space:normal;font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 18px}
 @media (max-width:800px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.vid{transition:none}}
 
+.section-title{margin:0 0 12px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.pcards{margin-bottom:clamp(40px,6vw,72px)}
+.cards-title{margin:0 0 20px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.goal{margin-top:clamp(40px,6vw,72px);padding-bottom:clamp(32px,5vw,48px);border-bottom:1px solid rgba(16,32,26,.15)}
+.goal h2{margin:0 0 16px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.goal h2::after{content:"";display:block;width:56px;height:4px;margin-top:6px;border-radius:2px;background:#acdf77}
+.goal p{font-size:1.05rem;line-height:1.65;margin:0 0 14px}
+.goal p:last-child{margin-bottom:0}
 .session{padding-top:clamp(32px,5vw,56px)}
 .session h2{margin:0 0 24px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 .carousel{position:relative;max-width:48rem;margin:0 auto}
@@ -175,18 +183,17 @@ h1{font-size:40px}
 .pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;counter-reset:n}
 .pcards .row{display:block;max-width:none;margin:0;padding:clamp(22px,3vw,32px);background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;transition:border-color .3s}
 .pcards .row:hover{border-color:#acdf77}
-.pcards .row:nth-child(n+5){grid-column:1/-1}
 .pcards .row h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:800 1.35rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
 .pcards .row h2::before{counter-increment:n;content:counter(n);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#acdf77;color:#10201a;font-size:1rem}
 .pcards .txt p{font-size:1rem;line-height:1.65;margin:0 0 14px;max-width:none}
 .pcards .txt p:last-child{margin-bottom:0}
-@media (max-width:800px){.pcards{grid-template-columns:1fr}.pcards .row:nth-child(n+5){grid-column:auto}}
+@media (max-width:800px){.pcards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pcards .row{transition:none}}
 .lead{font-size:20px}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:855px){
+@media (max-width:960px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -211,13 +218,23 @@ h1{font-size:40px}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:855px){nav ul a::before{display:none}}
+@media (max-width:960px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:82px}}
 nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
 footer{width:100%}
 main{padding-top:126px}
-@media (max-width:855px){main{padding-top:124px}}
+@media (max-width:960px){main{padding-top:124px}}
+.intro-body{margin-top:4px}
+.intro-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.intro-split .intro-body{margin-top:0}
+.sandbag-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin:0 0 clamp(32px,5vw,56px)}
+@media (max-width:800px){.sandbag-split{grid-template-columns:1fr}}
+.intro-img{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18)}
+.intro-img img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:45% 50%}
+@media (max-width:800px){.intro-split{grid-template-columns:1fr}}
+.intro-body p{font-size:1.05rem;line-height:1.65;margin:0 0 12px}
+.intro-body p:last-child{margin-bottom:0}
 </style>
 <script>
 try{history.scrollRestoration='manual';}catch(e){}
@@ -262,9 +279,9 @@ window.addEventListener('pagehide',toTop);
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-backdrop" aria-hidden="true"></div>
   <ul id="nav-menu">
-    <li><a href="#" aria-current="page">Training Philosophy</a></li>
-    <li><a href="youth-tennis-program.html">Youth Tennis Program</a></li>
-    <li><a href="movement-assessment.html">Movement Assessment</a></li>
+    <li><a href="youth-tennis-program.html">Youth Development</a></li>
+    <li><a href="movement-assessment.html">Targeted &amp; Individualized</a></li>
+    <li><a href="#" aria-current="page">Shaping Perfect Posture</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
 </nav>
@@ -272,19 +289,45 @@ window.addEventListener('pagehide',toTop);
 <main>
   <div class="wrap">
     <header class="hero-y">
-      <h1>Training Philosophy</h1>
-      <p class="lead">Highly structured, specific and relevant. Teaching the science gives it relevancy in how the brain organizes motor patterns it learns. A movement done for the sake of moving, or just because a coach says to do it that way, doesn’t build a strong motor pattern.</p>
+      <h1>Shaping Perfect Posture</h1>
+      <div class="intro-split">
+        <div class="intro-body">
+          <h2 class="section-title">The Loaded Carry</h2>
+          <p>Movement quality, coordination, and shaping perfect posture is the loaded carry. The loaded carry is safe and efficient. It is the cornerstone of this training. Perfecting posture strengthens the whole body. The carry flushes out asymmetry and identifies grip strength. Perfect posture is the mantra.</p>
+          <p>Controlled, perfect posture with weight carried naturally strengthens muscles next to the bone, producing a core stiffness, building bracing/braking abilities necessary for power transfer. It increases bone density, injury resilience, and movement quality.</p>
+          <p>Kids actually respond well to this resistance training. Posture endurance is important during the growth spurt when posture tends to collapse.</p>
+        </div>
+        <figure class="intro-img"><img src="assets/loaded-carry-photo.jpg" width="1400" height="1050" alt="Young athlete walking on a tennis court wearing a weighted vest and holding a ball overhead in a loaded carry"></figure>
+      </div>
     </header>
+    <h2 class="cards-title">Loaded Carry Benefits</h2>
     <div class="pcards">
-    <section class="row"><h2>Targeted and individualized</h2><div class="txt"><p>Specifically, motor control weaknesses are targeted, and its performance monitored. Strengths are built mentally and physically, finding and installing comprehensive, individualized workouts that are understood and accepted.</p></div></section>
-    <section class="row"><h2>Movement before strength</h2><div class="txt"><p>At the early age, priority is movement, not strength. Movement quality, coordination, and shaping perfect posture is the approach.</p><p>Learning efficient movement by stabilizing correct posture and head position becomes the priority.</p></div></section>
-    <section class="row"><h2>Posture and the loaded carry</h2><div class="txt"><p>Posture positions show how a person organizes around gravity, uncertainty, load, and movement. I use a loaded carry to strengthen posture. The carry flushes out asymmetry, reinforcing proper stride mechanics. It strengthens muscles next to the bone, producing a core stiffness with bracing and braking abilities necessary for storing the power transfer. Also grip strength is exposed, which is strongly correlated with overall athletic performance.</p><p>Kids actually respond well to resistance training — it builds bone density, injury resilience, and movement quality. Training posture endurance is important during the growth spurt when posture tends to collapse due to posture, emotion, breathing, fatigue, and threats.</p></div></section>
-    <section class="row"><h2>Variable sandbag training is a key</h2><div class="txt"><p>Kids in this age group also respond well to this resistance training. It uses a shifting, unstable load, unlike fixed weights, creating key benefits. The sand shifts as you move, forcing stabilizer muscles (core, shoulders, hips) to constantly adjust. You recruit more muscle fibers per rep than with a barbell.</p><p>Sandbags are uncomfortable and unpredictable, building mental toughness. It is often regarded as safer than traditional barbell lifting because the soft nature of the bag reduces the risk of injury. If dropped its shifting weight forces the engagement of stabilizing muscles controlling the imbalance.</p></div></section>
-    <section class="row"><h2>Speed and quickness</h2><div class="txt"><p>The goal is movement quality over raw speed. Understanding how to transfer ground force. Concentrating on acceleration, deceleration, and most important, landing the movement.</p><p>All my workouts consist of motor unit recruitment. This neuro activation is vital for the mind body connection. Exercising cognitive recognition understanding both eyes and ears feed information. For athletes, balance, spatial orientation, and quick reflexes are necessary to accomplish specific sport skills. Athletes with strong vestibular function show superior stability, agility, and reaction times, all key for performance and avoiding injuries. Proper vestibular processing strengthens motor coordination, gaze stabilization, and cognitive functions. Tailored movements are designed to improve balance, and enhance stability by retraining the brain to process inner ear signals effectively…. Gaze stability exercises and dynamic balance drills are taught and implemented.</p></div></section>
-    <section class="row"><h2>Tennis skill and strength training</h2><div class="txt"><p>Tennis skill practice and strength training is integrated within the sport movements. Strengthening the mechanics of the tennis kinetic sequence (the lower body generates power, the core transfers it, the arms deliver it). Students understanding these bio mechanics is priority in my training. Variable weight, medicine balls, plyo boxes, bands and flexibility awareness strengthen the tennis skillset.</p></div></section>
+    <section class="row"><h2>Grip and forearms</h2><div class="txt"><p>Carrying a weight while walking builds grip strength, which is linked to overall strength and healthy bone development.</p></div></section>
+    <section class="row"><h2>Core and posture</h2><div class="txt"><p>The trunk has to resist being pulled sideways or forward, so the abs, obliques, and back muscles work as stabilizers. This is especially true for suitcase carries.</p></div></section>
+    <section class="row"><h2>Shoulders and upper back</h2><div class="txt"><p>The traps and shoulder stabilizers stay engaged to keep the weight from pulling the body out of position.</p></div></section>
+    <section class="row"><h2>Legs and hips</h2><div class="txt"><p>Walking under load strengthens the glutes and legs and teaches steady, balanced gait.</p></div></section>
+    <section class="row"><h2>Coordination and body awareness</h2><div class="txt"><p>Managing a load while moving builds balance and motor control.</p></div></section>
     </div>
+    <section class="sandbag-split" aria-label="Variable sandbag training">
+      <figure class="intro-img"><img src="assets/variable-sandbag-photo.jpg" width="1400" height="787" alt="Young athlete in an athletic stance holding a red variable sandbag by its handles on a tennis court" style="object-position:46% 50%;transform:scale(1.25);transform-origin:46% 100%"></figure>
+      <div class="intro-body">
+        <h2 class="section-title">The Variable Sandbag</h2>
+        <p>The variable sandbag is the other youth friendly strengthening exercise. It uses a shifting, unstable load creating key stabilizing benefits. The sand shifts as you move, forcing stabilizer muscles (core, shoulders, hips) to constantly adjust and strengthen. Kids respond well to this resistance training as well.</p>
+        <p>The variable sandbag exercises the kinetic tennis sequence. It’s specific strengthening allows for this tennis sequence to look smooth and coordinated.</p>
+      </div>
+    </section>
+    <h2 class="cards-title">Variable Sandbag Benefits</h2>
+    <div class="pcards">
+    <section class="row"><h2>Stride efficiency</h2><div class="txt"><p>Growing athletes are in a prime window to enhance their natural development. Efficient stride mechanics are natural so there's less stress on growth plates, tendons, and joints. Here we get our anaerobic and aerobic foundation with the understanding of a cardio workout. They learn interval training and its importance in building the foundation. Implemented in the home program.</p></div></section>
+    <section class="row"><h2>Agility</h2><div class="txt"><p>Young athletes must learn how to decelerate, brake, and land in balance before being able to move around the court executing complex skills. Ankles and hips are carefully screened. It is important this quick adjusting movement on the court is scrutinized in order to prevent injury.</p></div></section>
+    </div>
+    <section class="goal" aria-labelledby="goal-title">
+      <h2 id="goal-title">The Goal</h2>
+      <p>The goal is not perfection but steady progress, developing good controlled habits and a love of the game which can last a lifetime. Lessons emphasize balance, timing, and hand-eye coordination.</p>
+      <p>The forehand, backhand, and serve, are all taught based on biomechanics with clean, safe movement. Teaching the young athlete the science coupled with coordinated movement, put the young athlete in the perfect position to learn. Learning is fast, efficient, and most important—lifelong personal growth and confidence.</p>
+    </section>
     <section class="session" aria-labelledby="st">
-      <h2 id="st">What a training session would look like</h2>
+      <h2 id="st">Exercise Demonstrations</h2>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Training session videos">
         <div class="track" tabindex="0">
         <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Strength &amp; Balance: Ankle">
@@ -348,7 +391,7 @@ document.querySelectorAll('.vwrap').forEach(function(w){
 </script>
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:960px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});

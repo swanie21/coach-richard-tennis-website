@@ -89,7 +89,7 @@ footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:855px){
+@media (max-width:960px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -114,7 +114,7 @@ footer a:hover,footer a:focus-visible{text-decoration-color:#acdf77}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:855px){nav ul a::before{display:none}}
+@media (max-width:960px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:17px}}
 @media (max-width:1024px){main{flex-direction:column}.ball-wrap{position:relative;right:auto;bottom:auto;align-self:flex-end;flex:none;height:112px;margin:16px 0 0}}
 @media (max-width:700px){.hero{margin:0;padding-bottom:0}.ball-wrap{margin-top:8px;transform-origin:100% 0}}
@@ -188,9 +188,9 @@ window.addEventListener('pagehide',toTop);
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-backdrop" aria-hidden="true"></div>
   <ul id="nav-menu">
-    <li><a href="training-philosophy.html">Training Philosophy</a></li>
-    <li><a href="youth-tennis-program.html">Youth Tennis Program</a></li>
-    <li><a href="movement-assessment.html">Movement Assessment</a></li>
+    <li><a href="youth-tennis-program.html">Youth Development</a></li>
+    <li><a href="movement-assessment.html">Targeted &amp; Individualized</a></li>
+    <li><a href="training-philosophy.html">Shaping Perfect Posture</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
 </nav>
@@ -198,12 +198,12 @@ window.addEventListener('pagehide',toTop);
 <main id="home">
   <section class="hero">
     <h1>Athletic Tennis</h1>
-    <p>Teaching athletic sport proficiency, and building character with a blend of humility, confidence, and competence. Learning the skillset of tennis is a life long sport.</p>
-    <p>Whether you are a beginner athlete, or league player, this training teaches how smooth movement develops safe tennis skills. My insight is to teach athleticism and improve patterns first. I believe this is a prerequisite for ones art of coaching and training athletic development.</p>
-    <p>This training identifies athletic proficiency or lack of. It monitors and measures strengths, weakness, and sport skill movement. We start with measured baselines, a red light-green light format.</p>
-    <p>This training is about wellbeing and performance. Improving is the reward in and of itself. Walking off the court with self confidence is the achievement.</p>
+    <p>Developing the young athlete to play tennis. This art of coaching and commitment to my students is to design their program so as to achieve athletic potential, keeping them injury free with smooth efficient movements based on the brain-body connection.</p>
+    <p>Coaches are educators, not just instructors, being mindful that a one-size-fits-all approach, pushing a specific style while not installing basic athletic fundamentals, is inappropriate.</p>
+    <p>We begin by prioritizing biomechanics and the mind body connection first, rather than focusing on superficial arm movements or static styles. This builds an effortless, powerful, injury free game.</p>
+    <p>To command these complex sports skills, the athletic foundation needs to be constructed. The commitment is building the foundation as priority. Fundamentally identifying strength and weakness in movement patterns and sports skills is key.</p>
     <div class="actions">
-      <a class="btn" href="training-philosophy.html">Learn more</a>
+      <a class="btn" href="youth-tennis-program.html">Learn more</a>
       <a class="btn" href="about.html">Contact</a>
     </div>
   </section>
@@ -243,7 +243,7 @@ window.addEventListener('pagehide',toTop);
 
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:960px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});

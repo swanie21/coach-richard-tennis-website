@@ -147,7 +147,7 @@ h1{font-size:40px}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:855px){
+@media (max-width:960px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -172,13 +172,16 @@ h1{font-size:40px}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:855px){nav ul a::before{display:none}}
+@media (max-width:960px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:82px}}
 nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
 footer{width:100%}
-@media (max-width:855px){main{padding-top:124px}}
-@media (min-width:856px){main{padding-top:126px}}
+@media (max-width:960px){main{padding-top:124px}}
+@media (min-width:961px){main{padding-top:126px}}
+.intro-body{margin-top:4px}
+.intro-body p{font-size:1.05rem;line-height:1.65;margin:0 0 12px}
+.intro-body p:last-child{margin-bottom:0}
 </style>
 <script>
 try{history.scrollRestoration='manual';}catch(e){}
@@ -223,9 +226,9 @@ window.addEventListener('pagehide',toTop);
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-backdrop" aria-hidden="true"></div>
   <ul id="nav-menu">
-    <li><a href="training-philosophy.html">Training Philosophy</a></li>
-    <li><a href="#" aria-current="page">Youth Tennis Program</a></li>
-    <li><a href="movement-assessment.html">Movement Assessment</a></li>
+    <li><a href="#" aria-current="page">Youth Development</a></li>
+    <li><a href="movement-assessment.html">Targeted &amp; Individualized</a></li>
+    <li><a href="training-philosophy.html">Shaping Perfect Posture</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
 </nav>
@@ -233,8 +236,12 @@ window.addEventListener('pagehide',toTop);
 <main>
   <div class="wrap">
     <header class="hero-y">
-      <h1>Youth Tennis Program</h1>
-      <p class="lead">No need to 'hit a million balls' to become proficient at tennis. Many parents and league players get caught up in a 'more is better' mentality, which leads to injury and burnout.</p>
+      <h1>Youth Development</h1>
+      <div class="intro-body">
+        <p>A balanced athlete is a stronger athlete. Balanced programming means first of all fewer injuries, better symmetry, and more force generation across the board. Pillars for this training are vision, balance, awareness, fundamental movement, sport skill, and safe strengthening.</p>
+        <p>This training teaches all movement comes from the brain. Correcting with clear, safe and well controlled brain prediction, the more efficient the brain body will can perform. The training helps the young athlete wire the developing brain for athletic proficiency. The training helps reduce the risk of injury caused by the stress of poor movement patterns.</p>
+        <p>A weak athletic base results in compensatory movements inhibiting skill efficiency, causing overuse injury. We move away from vague coaching and prioritize athletic foundation. Early physical development beats early winning.</p>
+      </div>
     </header>
     <section class="row"><h2>Training Windows</h2><div class="txt"><div class="chips"><div class="chip g"><b>Ages 9–12</b><span>Girls</span></div><div class="chip g"><b>Ages 10–13</b><span>Boys</span></div></div><p>Understanding chronicle age and biological age difference demand different training windows.</p><p>Teaching speed, stability, strength, and skill, all have different windows to teach from. Late childhood into early adolescence (ages 9–12 for girls, 10–13 for boys)… is a time neuro plasticity is best to build the primary athletic foundation.</p></div></section>
     <section class="row"><h2>The Foundation: FMS</h2><div class="txt"><p>The most effective intervention for this foundation is the Fundamental Movement Screen (FMS). A person’s ability to bend, balance, rotate, reach, and squat, the foundation of everyday life. When these movements are pain-free and unrestricted, they support a healthier, more active lifestyle. That’s why movement screening matters.</p><p><a href="movement-assessment.html">See the seven movements in the Movement Assessment</a></p></div></section>
@@ -276,7 +283,7 @@ document.addEventListener('play',function(e){
 </script>
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:960px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});

@@ -111,7 +111,10 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 .detail p{font-size:1.05rem;line-height:1.65;margin:0 0 16px}
 .detail p:last-child{margin-bottom:0}
-.what{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.detail h3{margin:26px 0 10px;font:800 1.2rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
+.skills{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:6px 14px;border-radius:999px;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-left:4px solid #acdf77;font-weight:600;font-size:.95rem;line-height:1.3}
+.what{align-self:start;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
 @media (max-width:640px){.detail{grid-template-columns:1fr}}
 .grid-title{margin:0 0 20px;padding-top:clamp(24px,4vw,48px);font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 main{padding-bottom:100px}
@@ -121,7 +124,7 @@ h1{font-size:40px}
 
 /* mobile menu */
 .nav-toggle,.nav-backdrop{display:none}
-@media (max-width:855px){
+@media (max-width:960px){
   nav{flex-direction:row;align-items:center;gap:16px}
   .nav-toggle{display:block;position:relative;z-index:3;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
   .nav-toggle span{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:#000;transition:transform .35s ease,top .35s ease,opacity .2s ease}
@@ -146,7 +149,7 @@ h1{font-size:40px}
   nav ul a{display:block;padding:18px 4px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
-@media (max-width:855px){nav ul a::before{display:none}}
+@media (max-width:960px){nav ul a::before{display:none}}
 @media (max-width:700px){main{padding-bottom:82px}}
 nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
@@ -157,8 +160,18 @@ footer{width:100%}
 .card p{font-size:1rem}
 @media (max-width:1200px){.grid .card{flex-basis:calc((100% - 24px)/2)}}
 @media (max-width:560px){.grid .card{flex-basis:100%}}
-@media (max-width:855px){main{padding-top:124px}}
-@media (min-width:856px){main{padding-top:126px}}
+@media (max-width:960px){main{padding-top:124px}}
+@media (min-width:961px){main{padding-top:126px}}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) 50%;gap:clamp(24px,4vw,48px);align-items:center}
+.fm-img{order:2;margin:0;background:#fff;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.12)}
+.fm-img img{display:block;width:100%;height:auto}
+.fm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.fm-list li{position:relative;padding-left:26px}
+.fm-list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='%23acdf77' stroke='%2310201a' stroke-width='5'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke='%2310201a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M8 16C38 30 38 70 8 84'/%3E%3Cpath d='M92 16C62 30 62 70 92 84'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.fm-list h3{margin:0 0 3px;font:800 1.1rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
+.fm-list p{margin:0;font-size:.95rem;line-height:1.5}
+@media (max-width:1300px){.fm{grid-template-columns:1fr}.fm-img{order:0;max-width:760px}.fm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
+@media (max-width:560px){.fm-list{grid-template-columns:1fr;gap:16px}}
 </style>
 <script>
 try{history.scrollRestoration='manual';}catch(e){}
@@ -203,9 +216,9 @@ window.addEventListener('pagehide',toTop);
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-backdrop" aria-hidden="true"></div>
   <ul id="nav-menu">
-    <li><a href="training-philosophy.html">Training Philosophy</a></li>
-    <li><a href="youth-tennis-program.html">Youth Tennis Program</a></li>
-    <li><a href="#" aria-current="page">Movement Assessment</a></li>
+    <li><a href="youth-tennis-program.html">Youth Development</a></li>
+    <li><a href="#" aria-current="page">Targeted &amp; Individualized</a></li>
+    <li><a href="training-philosophy.html">Shaping Perfect Posture</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
 </nav>
@@ -214,54 +227,40 @@ window.addEventListener('pagehide',toTop);
   <div class="wrap">
     <div class="top">
       <header class="intro">
-        <h1>The Functional Movement Screen (FMS)</h1>
-        <p>An effective biomechanical measurement is the Fundamental Movement Screen (FMS). A person’s ability to bend, balance, rotate, reach, and squat- the foundation of everyday life. When these movements are pain-free and unrestricted, they support a healthier, more active lifestyle. That’s why movement screening&nbsp;matters.</p>
+        <h1>Targeted &amp; Individualized</h1>
+        <p>Running, dribbling, kicking, throwing, catching, jumping and landing are some indicators determining athletic proficiency, a necessary building block for the young athletes sport foundation. The ability to bend, rotate, reach, push/pull, and squat cleanly are basic movement patterns and must be addressed. When limited, it reveals imbalances and compensations that hinder efficient movement, and completing a sport skill will be uncontrolled. Functional Movement Screen (FMS) certification is a global standard for understanding how the body moves (currently a standard at professional/college sports combines, as well as the initial screen at physical therapy).</p>
       </header>
       <figure class="flyer"><img src="assets/a92b34b8200e.jpg" alt="Functional Movement Screen certified professional flyer for Richard Barvinchak: Get screened, correct your patterns, move better" width="630" height="810"></figure>
     </div>
     <section class="detail" aria-label="About the FMS assessment">
       <div class="detail-main">
         <h2>FMS Assessment</h2>
-        <p>A standardized way to spot movement hiccups before they become bigger problems and understanding why you move the way you do.</p>
-        <p>Screening fundamental movements allows pattern corrections resulting in faster and safer technical skillset learning. The screen identifies functional movement deficits related to proprioceptive, mobility and stability limitations.</p>
-        <p>Correct it with smart training, not guesswork. Natural development will welcome the help. Smooth movement makes skillset learning faster.</p>
+        <p>All movements screened using a tight test kit, scored, and analyzed understanding why you move the way you do. Correctives are taught and implemented in the home program with instructional videos to clean up basic, fundamental movement.</p>
+        <h3>Fundamental Sport Movement / Skills</h3>
+        <ul class="skills"><li>Running</li><li>Jumping</li><li>Landing</li><li>Balancing</li><li>Controlling</li><li>Throwing</li><li>Catching</li><li>Kicking</li></ul>
+        <p>These movements uncover dysfunctional sport movement, patterns, and asymmetry. Screened using a red light, green light, it develops an individualized game-plan to correct and perform these various sport skills.</p>
+        <h3>Stride / Gait Mechanics</h3>
+        <p>Indicator of brain function. Sorting out gap or imbalance with stride is fundamental and priority. This is an at home workout utilizing interval training and an introduction to aerobic training.</p>
       </div>
       <aside class="what">
-        <h2>What it is</h2>
-        <p>A 7‑test screen that scores movement and flags asymmetries, mobility limits, and control issues.</p>
-        <p>A test kit is used to score the movement. Scores go through an algorithm that recommends corrective exercises.</p>
+        <h2>FMS Benefits</h2>
+        <p>All movement is downstream from the brain. If the brain reads threat, instability, poor sensory input, poor recovery, or confusion, the body will protect before it performs.</p>
+        <p>Poor visual tracking or not keeping the visual field stable or poor understanding of the tennis kinematic chain, all produce mistimed strikes or awkward footwork. This visual/balance training unlocks natural athleticism, prevents frustration, and ensure that when a racket is put in their hands, they learn advanced tennis strokes in a fraction of the time.</p>
+        <p>This results in brain based drills focusing on gaze and stability. These exercises enhance mental processing speed, visual tracking, and cognitive focus under pressure. All help the young athlete generate more power with more efficiency, and is a game-changer for speed, timing, and consistency.</p>
       </aside>
     </section>
     <h2 class="grid-title" id="fm-title">Fundamental Movements</h2>
-    <section class="grid" aria-labelledby="fm-title">
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Deep Squat"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M155 205H200M172 203L212 150L160 165L182 104M182 104L200 44"/><circle cx="166" cy="82" r="14" fill="#acdf77" stroke="none"/></g><line x1="150" y1="42" x2="262" y2="42" stroke="#f4f7f2" stroke-linecap="round" stroke-width="5"/></svg></div>
-        <div class="body"><h3><span class="n">1</span>Deep Squat</h3><p>Assesses hip, knee, and ankle mobility.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Hurdle Step"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M138 205H168M150 203L152 160L150 118L152 62M150 118L200 126L232 140L252 136"/><circle cx="154" cy="38" r="14" fill="#acdf77" stroke="none"/></g><g stroke="#f4f7f2" stroke-linecap="round" stroke-width="5" fill="none"><line x1="118" y1="64" x2="188" y2="64"/></g><g stroke="#f4f7f2" stroke-linecap="round" stroke-width="6"><line x1="245" y1="208" x2="245" y2="162"/><line x1="325" y1="208" x2="325" y2="162"/><line x1="245" y1="162" x2="325" y2="162"/></g></svg></div>
-        <div class="body"><h3><span class="n">2</span>Hurdle Step</h3><p>Tests locomotion and acceleration mechanics.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Inline Lunge"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M242 205H272M248 203L252 152L205 140M205 140L168 192L128 186L108 204M205 140L205 82"/><circle cx="205" cy="58" r="14" fill="#acdf77" stroke="none"/></g><rect x="90" y="207" width="210" height="6" rx="3" fill="#f4f7f2" fill-opacity=".5"/><line x1="190" y1="46" x2="188" y2="148" stroke="#f4f7f2" stroke-linecap="round" stroke-width="5"/></svg></div>
-        <div class="body"><h3><span class="n">3</span>Inline Lunge</h3><p>Evaluates torso, shoulder, hip, and ankle mobility/stability.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Shoulder Mobility"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M200 70L200 140M170 76L230 76M200 140L182 205M200 140L218 205M230 76L264 60L218 100M170 76L136 104L190 112"/><circle cx="200" cy="48" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
-        <div class="body"><h3><span class="n">4</span>Shoulder Mobility</h3><p>Assesses bilateral shoulder range of motion.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Active Straight Leg Raise"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M95 196L190 196M190 196L300 196L300 178M190 196L252 100L272 96"/><circle cx="74" cy="194" r="14" fill="#acdf77" stroke="none"/></g><path d="M292 186A110 110 0 0 0 264 108" fill="none" stroke="#f4f7f2" stroke-linecap="round" stroke-opacity=".45" stroke-width="3" stroke-dasharray="6 8"/></svg></div>
-        <div class="body"><h3><span class="n">5</span>Active Straight Leg Raise</h3><p>Tests core stability and hamstring flexibility.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Trunk Stability Push Up"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M140 205L140 142L305 192L308 205"/><circle cx="118" cy="130" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
-        <div class="body"><h3><span class="n">6</span>Trunk Stability Push Up</h3><p>Measures sagittal plane core stability.</p></div>
-      </article>
-      <article class="card">
-        <div class="photo"><svg viewBox="0 0 400 250" role="img" aria-label="Simple illustration of the Rotary Stability"><rect width="400" height="250" fill="#173026"/><line x1="40" y1="210" x2="360" y2="210" stroke="#f4f7f2" stroke-opacity=".25" stroke-width="3"/><g fill="none" stroke="#acdf77" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M150 205L150 140L240 140L240 200L288 203M150 140L72 128M240 140L328 126"/><circle cx="126" cy="118" r="14" fill="#acdf77" stroke="none"/></g></svg></div>
-        <div class="body"><h3><span class="n">7</span>Rotary Stability</h3><p>Evaluates multi-plane trunk stability.</p></div>
-      </article>
+    <section class="fm" aria-labelledby="fm-title">
+      <figure class="fm-img"><img src="assets/fms-movements.webp" width="724" height="422" alt="The seven Functional Movement Screen tests demonstrated: Deep Squat, Hurdle Step, Inline Lunge, Shoulder Mobility, Active Straight Leg Raise, Stability Push-up and Rotary Stability"></figure>
+      <ol class="fm-list">
+          <li><div><h3>Deep Squat</h3><p>Tests total body mechanics, core stability, and hip/ankle mobility.</p></div></li>
+          <li><div><h3>Hurdle Step</h3><p>Challenges stride mechanics and hip/knee/ankle stability.</p></div></li>
+          <li><div><h3>Inline Lunge</h3><p>Tests balance, hip mobility, and spine stabilization.</p></div></li>
+          <li><div><h3>Shoulder Mobility</h3><p>Evaluates upper-body flexibility and shoulder range of motion.</p></div></li>
+          <li><div><h3>Active Straight Leg Raise</h3><p>Tests pelvic stability and hamstring/core flexibility.</p></div></li>
+          <li><div><h3>Trunk Stability Push Up</h3><p>Measures core strength and upper-body stability.</p></div></li>
+          <li><div><h3>Rotary Stability</h3><p>Tests multi-plane core strength, coordination, and weight transfer.</p></div></li>
+      </ol>
     </section>
   </div>
 </main>
@@ -280,7 +279,7 @@ window.addEventListener('pagehide',toTop);
 
 <script>
 (function(){
-  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:855px)');
+  var nav=document.querySelector('nav[aria-label="Main"]'),btn=nav.querySelector('.nav-toggle'),bd=nav.querySelector('.nav-backdrop'),mq=window.matchMedia('(max-width:960px)');
   function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':'';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   bd.addEventListener('click',function(){set(false);});
