@@ -178,6 +178,7 @@ h1{font-size:40px}
 .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:90px;height:90px;border-radius:50%;border:0;background:#acdf77;box-shadow:0 6px 20px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s,opacity .3s}
 .play-btn:hover{transform:translate(-50%,-50%) scale(1.08)}
 .play-btn svg{width:36px;height:36px;fill:#10201a;margin-left:5px}
+@media (max-width:560px){.play-btn{width:60px;height:60px}.play-btn svg{width:24px;height:24px;margin-left:3px}}
 .play-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .vwrap.playing .play-btn{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.play-btn,.vwrap::after{transition:none}}
@@ -332,23 +333,26 @@ window.addEventListener('pagehide',toTop);
       <h2 id="st">Exercise Demonstrations</h2>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Training session videos">
         <div class="track" tabindex="0">
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Variable Sandbag">
-          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-poster.jpg" src="assets/variable-sandbag.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Loaded Carry">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/loaded-carry-backpack-poster.jpg" src="assets/loaded-carry-backpack.mp4" aria-label="Loaded Carry"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry</figcaption></figure>
         </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Variable Sandbag">
-          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-youth-poster.jpg" src="assets/variable-sandbag-youth.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
-        </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Loaded Carry">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Loaded Carry">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/35a8f299b5d8.jpg" src="assets/46b85d75f92a.mp4" aria-label="Loaded Carry"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry</figcaption></figure>
         </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Loaded Carry Squats">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Loaded Carry Squats">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/464e6f11ef0f.jpg" src="assets/e2349003732f.mp4" aria-label="Loaded Carry Squats"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry Squats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry Squats</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Variable Sandbag">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-poster.jpg" src="assets/variable-sandbag.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Variable Sandbag">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-youth-poster.jpg" src="assets/variable-sandbag-youth.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
         </div>
         </div>
         <button class="nav-btn prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="nav-btn next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <div class="dots"><button class="dot" type="button" aria-label="Go to video 1"></button><button class="dot" type="button" aria-label="Go to video 2"></button><button class="dot" type="button" aria-label="Go to video 3"></button><button class="dot" type="button" aria-label="Go to video 4"></button></div>
+      <div class="dots"><button class="dot" type="button" aria-label="Go to video 1"></button><button class="dot" type="button" aria-label="Go to video 2"></button><button class="dot" type="button" aria-label="Go to video 3"></button><button class="dot" type="button" aria-label="Go to video 4"></button><button class="dot" type="button" aria-label="Go to video 5"></button></div>
     </section>
   </div>
 </main>

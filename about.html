@@ -108,6 +108,7 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .intro-text p{text-wrap:pretty;font-size:1.05rem;line-height:1.65;margin:0 0 16px}
 .headshot{margin:0;width:400px;max-width:100%;aspect-ratio:1/1;justify-self:end;border:5px solid #acdf77;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(16,32,26,.18)}
 .headshot img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1024px){.about{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.about{grid-template-columns:1fr}.headshot{order:-1;justify-self:start}}
 
 .wrap.facts{width:80%;max-width:80rem;margin-top:56px}
@@ -120,9 +121,10 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .panel li.badge{list-style:none;padding-left:0;margin-top:14px;margin-bottom:0}
 .panel li.badge img{display:block;width:100%;max-width:450px;height:auto;border-radius:8px}
 @media (max-width:700px){.panel{grid-template-columns:1fr}}
-main{padding-bottom:100px}
+/* overflow hidden trims the dark band at the footer and page edges */
+main{padding-bottom:100px;overflow:hidden}
 .wrap.facts{position:relative;z-index:0}
-.wrap.facts::before{content:"";position:absolute;z-index:-1;top:33.333%;bottom:-100px;left:50%;width:100vw;transform:translateX(-50%);background:#132a21}
+.wrap.facts::before{content:"";position:absolute;z-index:-1;top:33.333%;bottom:-100vh;left:50%;width:100vw;transform:translateX(-50%);background:#132a21}
 .intro-text hr{border:0;border-top:1px solid rgba(16,32,26,.2);margin:28px 0 20px}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px 32px}
 .contact-row>span{display:flex;align-items:center;gap:8px;font-size:1rem}
@@ -163,7 +165,7 @@ h1{font-size:40px}
 @media (prefers-reduced-motion:reduce){.nav-toggle span,.nav-backdrop,nav ul,nav ul li{transition:none!important}}
 @media (max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:960px){nav ul a::before{display:none}}
-@media (max-width:700px){main{padding-bottom:82px}.wrap.facts::before{bottom:-82px}}
+@media (max-width:700px){main{padding-bottom:82px}}
 nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-right:calc((100% - 1440px)/2 + clamp(16px,4vw,48px))}
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
 footer{width:100%}

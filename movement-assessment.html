@@ -103,11 +103,13 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .card p{margin:0;font-size:.95rem;line-height:1.55}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 
-.top{display:grid;grid-template-columns:2fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:40px}
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;margin-bottom:40px}
 .top .intro{max-width:none;margin:0}
-.flyer{margin:0;width:100%;max-width:340px;justify-self:end;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
-.flyer img{display:block;width:100%;height:auto}
-@media (max-width:800px){.top{grid-template-columns:1fr}.flyer{justify-self:start}}
+.hero-img{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
+.hero-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* desktop: full 4:3 photo with 50px trimmed off the top and bottom */
+@media (min-width:961px){.hero-img img{aspect-ratio:4/3;margin:-50px 0}}
+@media (max-width:640px){.top{grid-template-columns:1fr}}
 
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;padding:clamp(32px,5vw,56px) 0;margin-bottom:0}
 .detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
@@ -164,16 +166,18 @@ footer{width:100%}
 @media (max-width:560px){.grid .card{flex-basis:100%}}
 @media (max-width:960px){main{padding-top:124px}}
 @media (min-width:961px){main{padding-top:126px}}
-.fm{display:grid;grid-template-columns:minmax(0,1fr) 50%;gap:clamp(24px,4vw,48px);align-items:center}
-.fm-img{order:2;margin:0;background:#fff;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.12)}
+.fm{display:grid;grid-template-columns:50% minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.fm-img{margin:0;background:#fff;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.12)}
 .fm-img img{display:block;width:100%;height:auto}
 .fm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
 .fm-list li{position:relative;padding-left:26px}
 .fm-list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='%23acdf77' stroke='%2310201a' stroke-width='5'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke='%2310201a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M8 16C38 30 38 70 8 84'/%3E%3Cpath d='M92 16C62 30 62 70 92 84'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .fm-list h3{margin:0 0 3px;font:800 1.1rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
 .fm-list p{margin:0;font-size:.95rem;line-height:1.5}
-@media (max-width:1300px){.fm{grid-template-columns:1fr}.fm-img{order:0;max-width:760px}.fm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
+@media (max-width:1300px){.fm{grid-template-columns:1fr}.fm-img{order:2;max-width:760px}.fm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
 @media (max-width:560px){.fm-list{grid-template-columns:1fr;gap:16px}}
+/* two columns: read down the left column (1-4), then the right (5-7) */
+@media (min-width:561px){.fm-list{grid-auto-flow:column;grid-template-rows:repeat(4,auto)}}
 </style>
 <script>
 try{history.scrollRestoration='manual';}catch(e){}
@@ -233,7 +237,7 @@ window.addEventListener('pagehide',toTop);
         <p>Running, dribbling, kicking, throwing, catching, jumping and landing are some indicators determining athletic proficiency, a necessary building block for the young athletes sport foundation.</p>
         <p>The ability to bend, rotate, reach, push/pull, and squat cleanly are basic movement patterns and must be addressed. When limited, it reveals imbalances and compensations that hinder efficient movement, and completing a sport skill will be uncontrolled.</p>
       </header>
-      <figure class="flyer"><img src="assets/a92b34b8200e.jpg" alt="Functional Movement Screen certified professional flyer for Richard Barvinchak: Get screened, correct your patterns, move better" width="630" height="810"></figure>
+      <figure class="hero-img"><img src="assets/individualized-drill-photo.jpg" alt="Young athlete in a maroon cap crawling on hands and feet along the service line of a blue tennis court" width="1200" height="900"></figure>
     </div>
     <section class="detail" aria-label="About the FMS assessment">
       <div class="detail-main">

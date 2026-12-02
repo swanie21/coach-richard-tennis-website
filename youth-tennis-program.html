@@ -135,7 +135,9 @@ h1{white-space:normal;font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 18px}
 .vids{padding-top:clamp(32px,5vw,56px)}
 .vids h2{margin:0 0 8px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 .vids .sub{margin:0 0 24px;font-size:1.05rem}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:800px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vgrid{grid-template-columns:1fr}}
 .vid{margin:0;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;transition:border-color .3s}
 .vid:hover{border-color:#acdf77}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#10201a}
