@@ -31,7 +31,8 @@ a:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 nav a:focus-visible{outline-color:#000}
 
 main{position:relative;z-index:5;flex:1 0 auto;display:flex;padding:90px clamp(20px,6vw,96px) 40px}
-.hero{max-width:40rem;margin:auto 0;padding:clamp(20px,3vw,36px)}
+.hero{max-width:55rem;margin:auto 0;padding:clamp(20px,3vw,36px)}
+.hero p{font-size:18px}
 h1{font:800 clamp(1.8rem,7vw,4.2rem)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 18px;white-space:nowrap;letter-spacing:-.02em}
 p{font-size:1rem;line-height:1.6;margin:0 0 14px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -122,7 +123,7 @@ nav,footer{padding-left:calc((100% - 1440px)/2 + clamp(16px,4vw,48px));padding-r
 @media (max-width:1440px){nav,footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
 footer{width:100%}
 main{width:100%;max-width:calc(80rem + 2*clamp(20px,6vw,96px));margin-left:auto;margin-right:auto}
-@media (min-width:1025px){.ball-wrap{right:clamp(20px,6vw,96px)}}
+@media (min-width:1025px){.hero{max-width:min(55rem,calc(100% - 96px))}.ball-wrap{right:clamp(20px,6vw,96px)}}
 @media (max-width:700px){h1{padding-top:14px}}
 </style>
 <script>
@@ -198,10 +199,12 @@ window.addEventListener('pagehide',toTop);
 <main id="home">
   <section class="hero">
     <h1>Athletic Tennis</h1>
-    <p>Developing the young athlete to play tennis. This art of coaching and commitment to my students is to design their program so as to achieve athletic potential, keeping them injury free with smooth efficient movements based on the brain-body connection.</p>
-    <p>Coaches are educators, not just instructors, being mindful that a one-size-fits-all approach, pushing a specific style while not installing basic athletic fundamentals, is inappropriate.</p>
-    <p>We begin by prioritizing biomechanics and the mind body connection first, rather than focusing on superficial arm movements or static styles. This builds an effortless, powerful, injury free game.</p>
-    <p>To command these complex sports skills, the athletic foundation needs to be constructed. The commitment is building the foundation as priority. Fundamentally identifying strength and weakness in movement patterns and sports skills is key.</p>
+    <p>This training sets the roots for building athleticism, understanding smooth movement makes sport skillset faster and safer. This coaching is a combination of old school and cutting edge youth athletic development, with a big dose of having fun.</p>
+    <p>Train like a dog, eat like a horse, think like a fox, and play like a rabbit.</p>
+    <p>I love helping a student to develop confidence through athletic participation; helping them to develop a positive identity and image of themselves. Programs are individualized. Athletic assessment and baselines are recorded, communicated, and put into a program that builds a foundation the future will operate on.</p>
+    <p>Sessions are… Highly structured, specific and relevant. Mentally &amp; physically focused. Weaknesses are targeted and performance monitored.</p>
+    <p>The young athlete is taught the mind body connection. They come to understand everything comes from the brain, and they come to understand why you move the way you do.</p>
+    <p>They are taught the bio mechanical movements of various sport skills and insight into some sports neurology. They are taught to include their own style into safe movement patterns. They learn how to train at home and match work ethic and commitment. They come to understand when they’re growing, it’s the best time to athletically develop. They learn how this training keeps them safe from injury and allows for learning sport skill faster.</p>
     <div class="actions">
       <a class="btn" href="youth-tennis-program.html">Learn more</a>
       <a class="btn" href="about.html">Contact</a>
