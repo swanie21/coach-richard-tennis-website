@@ -32,6 +32,19 @@
     });
   }
 
+  // Phone keyboards push the page up while typing. Go back to the top on entry and
+  // stay there while the keyboard closes, unless the visitor starts scrolling.
+  function startAtTop(){
+    var until=Date.now()+1000,stop=false,opts={passive:true,once:true};
+    function cancel(){stop=true;}
+    ['touchstart','wheel','mousedown','keydown'].forEach(function(t){window.addEventListener(t,cancel,opts);});
+    (function top(){
+      if(stop)return;
+      window.scrollTo(0,0);
+      if(Date.now()<until)setTimeout(top,50);
+    })();
+  }
+
   document.addEventListener('DOMContentLoaded',function(){
     var d=document.createElement('dialog');
     d.className='gate';
@@ -52,8 +65,10 @@
       sha(input.value).then(function(h){
         if(h!==HASH){err.textContent='That password isn’t right. Try again.';input.select();return;}
         try{sessionStorage.setItem(KEY,HASH);}catch(x){}
+        input.blur();
         root.classList.remove('locked');
         d.close();d.remove();css.remove();
+        startAtTop();
       }).catch(function(){err.textContent='Please open the site using https:// and try again.';});
     });
     d.showModal();
