@@ -8,7 +8,7 @@
   var css=document.createElement('style');
   css.textContent=
     'html.locked{overflow:hidden;background:#10201a}html.locked body{visibility:hidden}'+
-    '.gate{visibility:visible;box-sizing:border-box;width:min(400px,calc(100vw - 32px));margin:auto;padding:32px;border:0;border-radius:18px;background:#f4f7f2;color:#10201a;font:400 1rem/1.5 "Figtree",system-ui,sans-serif;text-align:center}'+
+    '.gate{visibility:visible;box-sizing:border-box;width:min(400px,calc(100vw - 32px));margin:auto;padding:32px;border:0;border-radius:18px;background:#f1f4f2;color:#10201a;font:400 1rem/1.5 "Figtree",system-ui,sans-serif;text-align:center}'+
     '.gate::backdrop{background:#10201a}'+
     '.gate .logo{display:block;width:84px;height:auto;margin:0 auto 14px}'+
     '.gate h2{margin:0 0 6px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}'+
@@ -19,7 +19,7 @@
     '.gate .err{min-height:21px;line-height:21px;margin:4px 0 0;color:#a32018;font-weight:600;text-align:left}'+
     // Same look as .btn on the home page (but full width, squarer corners, no border), over that page's dark background.
     '.gate .err:not(:empty){margin:8px 0 12px}'+
-    '.gate button{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;padding:14px 29px;border-radius:10px;font:600 1rem/normal "Figtree",system-ui,sans-serif;color:#f4f7f2;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),#14222a;border:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}'+
+    '.gate button{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;padding:14px 29px;border-radius:10px;font:600 1rem/normal "Figtree",system-ui,sans-serif;color:#f1f4f2;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),#14222a;border:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}'+
     '.gate button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(172,223,119,.4),rgba(172,223,119,.12));opacity:0;transition:opacity .3s ease}'+
     '.gate button:hover::before,.gate button:focus-visible::before{opacity:1}'+
     '@media (prefers-reduced-motion:reduce){.gate button::before{transition:none}}';

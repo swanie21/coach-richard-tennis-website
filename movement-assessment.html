@@ -8,7 +8,7 @@
 <title>Movement Assessment | Coach Richard Tennis Website</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
-:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f4f7f2;--ball:#acdf77;--ink:#10201a;--paper:#f4f7f2;
+:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f1f4f2;--ball:#acdf77;--ink:#10201a;--paper:#f1f4f2;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ p{font-size:1rem;line-height:1.6;margin:0 0 14px}
 
 footer{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;
   padding:20px clamp(16px,4vw,48px) calc(20px + env(safe-area-inset-bottom,0px));
-  background:#f4f7f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
+  background:#f1f4f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
 footer p{margin:0;font-size:.9rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
 footer p.credits{text-align:right}
 footer span{display:flex;align-items:center;gap:8px}
@@ -93,7 +93,7 @@ main{display:block;flex:1 0 auto;padding:110px clamp(20px,6vw,96px) 56px}
 .intro{max-width:46rem;margin-bottom:40px}
 h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
+.card{background:#f1f4f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
 .card:hover{border-color:#acdf77}
 .photo{aspect-ratio:16/10;background:#173026}
 .photo svg{display:block;width:100%;height:100%}
@@ -105,11 +105,20 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 
 .top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;margin-bottom:40px}
 .top .intro{max-width:none;margin:0}
-.hero-img{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
-.hero-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero-img{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.18);background:#fff}
+.hero-img img,.hero-img video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 /* desktop: full 4:3 photo with 50px trimmed off the top and bottom */
-@media (min-width:961px){.hero-img img{aspect-ratio:4/3;margin:-50px 0}}
+@media (min-width:961px){.hero-img img{aspect-ratio:4/3;margin:-50px 0}.hero-img video{aspect-ratio:auto;height:400px}}
 @media (max-width:640px){.top{grid-template-columns:1fr}}
+.hero-img::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.2);pointer-events:none;transition:opacity .3s}
+.hero-img.playing::after{opacity:0}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:90px;height:90px;border-radius:50%;border:0;background:#acdf77;box-shadow:0 6px 20px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s,opacity .3s}
+.play-btn:hover{transform:translate(-50%,-50%) scale(1.08)}
+.play-btn svg{width:36px;height:36px;fill:#10201a;margin-left:5px}
+@media (max-width:560px){.play-btn{width:64px;height:64px}.play-btn svg{width:26px;height:26px;margin-left:4px}}
+.play-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-img.playing .play-btn{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.play-btn,.hero-img::after{transition:none}}
 
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;padding:clamp(32px,5vw,56px) 0;margin-bottom:0}
 .detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
@@ -117,8 +126,8 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .detail p:last-child{margin-bottom:0}
 .detail h3{margin:26px 0 10px;font:800 1.2rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
 .skills{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.skills li{padding:6px 14px;border-radius:999px;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-left:4px solid #acdf77;font-weight:600;font-size:.95rem;line-height:1.3}
-.what{align-self:start;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.skills li{padding:6px 14px;border-radius:14px;background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-left:4px solid #acdf77;font-weight:600;font-size:.95rem;line-height:1.3}
+.what{align-self:start;background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
 @media (max-width:640px){.detail{grid-template-columns:1fr}}
 #areas-title+.detail{padding-top:0}
 #areas-title{font-size:clamp(1.75rem,2.8vw,2rem);margin-bottom:28px}
@@ -211,6 +220,7 @@ document.addEventListener('click',function(e){
 },true);
 window.addEventListener('pagehide',toTop);
 </script>
+<link rel="preload" as="image" href="assets/fms-hero-poster.jpg" fetchpriority="high">
 </head>
 <body>
 
@@ -251,7 +261,7 @@ window.addEventListener('pagehide',toTop);
         <p>Running, dribbling, kicking, throwing, catching, jumping and landing are some indicators determining athletic proficiency, a necessary building block for the young athletes sport foundation.</p>
         <p>The ability to bend, rotate, reach, push/pull, and squat cleanly are basic movement patterns and must be addressed. When limited, it reveals imbalances and compensations that hinder efficient movement, and completing a sport skill will be uncontrolled.</p>
       </header>
-      <figure class="hero-img"><img src="assets/individualized-drill-photo.jpg" alt="Young athlete in a maroon cap crawling on hands and feet along the service line of a blue tennis court" width="1200" height="900"></figure>
+      <figure class="hero-img"><video src="assets/fms-hero.mp4" poster="assets/fms-hero-poster.jpg" loop playsinline preload="none" width="1280" height="720" aria-label="Young athlete doing the FMS hurdle step with a dowel across the shoulders on a tennis court"></video><button class="play-btn" type="button" aria-label="Play video: FMS hurdle step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></figure>
     </div>
     <h2 class="grid-title" id="areas-title">Areas to Screen Proficiency</h2>
     <section class="detail" aria-label="About the FMS assessment">
@@ -312,6 +322,14 @@ window.addEventListener('pagehide',toTop);
   nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus();}});
   mq.addEventListener('change',function(e){if(!e.matches)set(false);});
+})();
+</script>
+<script>
+(function(){
+  var w=document.querySelector('.hero-img'),v=w.querySelector('video'),b=w.querySelector('.play-btn');
+  b.addEventListener('click',function(){v.play();});
+  v.addEventListener('play',function(){v.controls=true;w.classList.add('playing');});
+  ['pause','ended'].forEach(function(ev){v.addEventListener(ev,function(){w.classList.remove('playing');});});
 })();
 </script>
 </body>

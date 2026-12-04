@@ -8,7 +8,7 @@
 <title>Shaping Posture | Coach Richard Tennis Website</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
-:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f4f7f2;--ball:#acdf77;--ink:#10201a;--paper:#f4f7f2;
+:root{--court:#1b3b6b;--surround:#1f4d3a;--line:#f1f4f2;--ball:#acdf77;--ink:#10201a;--paper:#f1f4f2;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ p{font-size:1rem;line-height:1.6;margin:0 0 14px}
 
 footer{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;
   padding:20px clamp(16px,4vw,48px) calc(20px + env(safe-area-inset-bottom,0px));
-  background:#f4f7f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
+  background:#f1f4f2;color:#000;border-top:1px solid rgba(16,32,26,.12);font-size:.9rem;line-height:1.5}
 footer p{margin:0;font-size:.9rem;line-height:1.5;display:flex;flex-direction:column;gap:8px}
 footer p.credits{text-align:right}
 footer span{display:flex;align-items:center;gap:8px}
@@ -93,7 +93,7 @@ main{display:block;flex:1 0 auto;padding:110px clamp(20px,6vw,96px) 56px}
 .intro{max-width:46rem;margin-bottom:40px}
 h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
+.card{background:#f1f4f2;border:1px solid rgba(16,32,26,.15);color:#10201a;border-radius:14px;overflow:hidden;transition:border-color .3s}
 .card:hover{border-color:#acdf77}
 .photo{aspect-ratio:16/10;background:#173026}
 .photo svg{display:block;width:100%;height:100%}
@@ -113,7 +113,7 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .detail h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 .detail p{font-size:1.05rem;line-height:1.65;margin:0 0 16px}
 .detail p:last-child{margin-bottom:0}
-.what{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.what{background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
 @media (max-width:640px){.detail{grid-template-columns:1fr}}
 .grid-title{margin:0 0 20px;padding-top:clamp(24px,4vw,48px);font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 
@@ -127,7 +127,7 @@ h1{white-space:normal;font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 18px}
 .row .txt p{font-size:1.05rem;line-height:1.7;margin:0 0 16px;max-width:44rem}
 .row .txt p:last-child{margin-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
-.chip{background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:12px 18px;line-height:1.3}
+.chip{background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:12px 18px;line-height:1.3}
 .chip b{display:block;font:800 1.5rem/1.1 "Bricolage Grotesque",sans-serif}
 .chip span{font-size:.9rem}
 .chip.g{border-left:5px solid #acdf77}
@@ -136,7 +136,7 @@ h1{white-space:normal;font-size:clamp(2.1rem,6vw,3.8rem);margin:0 0 18px}
 .vids h2{margin:0 0 8px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 .vids .sub{margin:0 0 24px;font-size:1.05rem}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.vid{margin:0;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;transition:border-color .3s}
+.vid{margin:0;background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;transition:border-color .3s}
 .vid:hover{border-color:#acdf77}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#10201a}
 .vid figcaption{padding:14px 18px;font:800 1.05rem/1.3 "Bricolage Grotesque",sans-serif}
@@ -184,7 +184,7 @@ h1{font-size:40px}
 @media (prefers-reduced-motion:reduce){.play-btn,.vwrap::after{transition:none}}
 .hero-y{border-bottom:0;padding-bottom:clamp(24px,4vw,40px)}
 .pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;counter-reset:n}
-.pcards .row{display:block;max-width:none;margin:0;padding:clamp(22px,3vw,32px);background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;transition:border-color .3s}
+.pcards .row{display:block;max-width:none;margin:0;padding:clamp(22px,3vw,32px);background:#f1f4f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;transition:border-color .3s}
 .pcards .row:hover{border-color:#acdf77}
 .pcards .row h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:800 1.35rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
 .pcards .row h2::before{counter-increment:n;content:counter(n);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#acdf77;color:#10201a;font-size:1rem}
@@ -334,23 +334,29 @@ window.addEventListener('pagehide',toTop);
       <h2 id="st">Exercise Demonstrations</h2>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Training session videos">
         <div class="track" tabindex="0">
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Loaded Carry">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6: Loaded Carry">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/loaded-carry-backpack-poster.jpg" src="assets/loaded-carry-backpack.mp4" aria-label="Loaded Carry"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry</figcaption></figure>
         </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Loaded Carry Squats">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6: Loaded Carry Squats">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/464e6f11ef0f.jpg" src="assets/e2349003732f.mp4" aria-label="Loaded Carry Squats"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry Squats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry Squats</figcaption></figure>
         </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Variable Sandbag">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6: Loaded Carry &amp; Strengthening">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/loaded-carry-strengthening-poster.jpg" src="assets/loaded-carry-strengthening.mp4" aria-label="Loaded Carry &amp; Strengthening"></video><button class="play-btn" type="button" aria-label="Play video: Loaded Carry &amp; Strengthening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Loaded Carry &amp; Strengthening</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6: Variable Sandbag">
+          <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-girl-poster.jpg" src="assets/variable-sandbag-girl.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6: Variable Sandbag">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-poster.jpg" src="assets/variable-sandbag.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
         </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Variable Sandbag">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6: Variable Sandbag">
           <figure class="vid"><div class="vwrap"><video controls playsinline preload="none" poster="assets/variable-sandbag-youth-poster.jpg" src="assets/variable-sandbag-youth.mp4" aria-label="Variable Sandbag"></video><button class="play-btn" type="button" aria-label="Play video: Variable Sandbag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption>Variable Sandbag</figcaption></figure>
         </div>
         </div>
         <button class="nav-btn prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="nav-btn next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <div class="dots"><button class="dot" type="button" aria-label="Go to video 1"></button><button class="dot" type="button" aria-label="Go to video 2"></button><button class="dot" type="button" aria-label="Go to video 3"></button><button class="dot" type="button" aria-label="Go to video 4"></button></div>
+      <div class="dots"><button class="dot" type="button" aria-label="Go to video 1"></button><button class="dot" type="button" aria-label="Go to video 2"></button><button class="dot" type="button" aria-label="Go to video 3"></button><button class="dot" type="button" aria-label="Go to video 4"></button><button class="dot" type="button" aria-label="Go to video 5"></button><button class="dot" type="button" aria-label="Go to video 6"></button></div>
     </section>
   </div>
 </main>
