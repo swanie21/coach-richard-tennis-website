@@ -120,6 +120,19 @@ h1{white-space:normal;font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:18px}
 .skills li{padding:6px 14px;border-radius:999px;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-left:4px solid #acdf77;font-weight:600;font-size:.95rem;line-height:1.3}
 .what{align-self:start;background:#f4f7f2;border:1px solid rgba(16,32,26,.15);border-radius:14px;padding:clamp(20px,3vw,32px)}
 @media (max-width:640px){.detail{grid-template-columns:1fr}}
+#areas-title+.detail{padding-top:0}
+#areas-title{font-size:clamp(1.75rem,2.8vw,2rem);margin-bottom:28px}
+#areas-title+.detail{grid-template-columns:minmax(0,1fr);padding-bottom:clamp(8px,2vw,16px)}
+.detail-main{max-width:56rem}
+#areas-title+.detail .detail-main{max-width:none}
+.detail-more{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+.detail-more .detail-main>h3:first-child{margin-top:0}
+.benefits{padding-top:clamp(32px,5vw,56px)}
+.benefits h2{margin:0 0 14px;font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
+.benefits h2::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:2px;background:#acdf77}
+.benefits p{font-size:1.05rem;line-height:1.65;margin:0 0 16px}
+.benefits p:last-child{margin-bottom:0}
+.detail-main>h2::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:2px;background:#acdf77}
 .grid-title{margin:0 0 20px;padding-top:clamp(24px,4vw,48px);font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#10201a}
 main{padding-bottom:100px}
 h1{font-size:40px}
@@ -166,15 +179,16 @@ footer{width:100%}
 @media (max-width:560px){.grid .card{flex-basis:100%}}
 @media (max-width:960px){main{padding-top:124px}}
 @media (min-width:961px){main{padding-top:126px}}
-.fm{display:grid;grid-template-columns:50% minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
-.fm-img{margin:0;background:#fff;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.12)}
+.fm-title{margin:0 0 16px;padding-top:12px;font:800 1.2rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) 50%;gap:clamp(24px,4vw,48px);align-items:center}
+.fm-img{order:2;margin:0;background:#fff;border:1px solid rgba(16,32,26,.15);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,32,26,.12)}
 .fm-img img{display:block;width:100%;height:auto}
 .fm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
 .fm-list li{position:relative;padding-left:26px}
 .fm-list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='%23acdf77' stroke='%2310201a' stroke-width='5'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke='%2310201a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M8 16C38 30 38 70 8 84'/%3E%3Cpath d='M92 16C62 30 62 70 92 84'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.fm-list h3{margin:0 0 3px;font:800 1.1rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
+.fm-list h4{margin:0 0 3px;font:800 1.1rem/1.25 "Bricolage Grotesque",sans-serif;color:#10201a}
 .fm-list p{margin:0;font-size:.95rem;line-height:1.5}
-@media (max-width:1300px){.fm{grid-template-columns:1fr}.fm-img{order:2;max-width:760px}.fm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
+@media (max-width:1300px){.fm{grid-template-columns:1fr}.fm-img{order:0;max-width:760px}.fm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}}
 @media (max-width:560px){.fm-list{grid-template-columns:1fr;gap:16px}}
 /* two columns: read down the left column (1-4), then the right (5-7) */
 @media (min-width:561px){.fm-list{grid-auto-flow:column;grid-template-rows:repeat(4,auto)}}
@@ -224,7 +238,7 @@ window.addEventListener('pagehide',toTop);
   <ul id="nav-menu">
     <li><a href="/youth-tennis-program">Youth Development</a></li>
     <li><a href="#" aria-current="page">Targeted &amp; Individualized</a></li>
-    <li><a href="/training-philosophy">Shaping Perfect Posture</a></li>
+    <li><a href="/training-philosophy">Shaping Posture</a></li>
     <li><a href="/about">About</a></li>
   </ul>
 </nav>
@@ -239,35 +253,40 @@ window.addEventListener('pagehide',toTop);
       </header>
       <figure class="hero-img"><img src="assets/individualized-drill-photo.jpg" alt="Young athlete in a maroon cap crawling on hands and feet along the service line of a blue tennis court" width="1200" height="900"></figure>
     </div>
+    <h2 class="grid-title" id="areas-title">Areas to Screen Proficiency</h2>
     <section class="detail" aria-label="About the FMS assessment">
       <div class="detail-main">
         <h2>FMS Assessment</h2>
         <p>All movements screened using a tight test kit, scored, and analyzed understanding why you move the way you do. Correctives are taught and implemented in the home program with instructional videos to clean up basic, fundamental movement.</p>
-        <h3>Fundamental Sport Movement / Skills</h3>
-        <ul class="skills"><li>Running</li><li>Jumping</li><li>Landing</li><li>Balancing</li><li>Controlling</li><li>Throwing</li><li>Catching</li><li>Kicking</li></ul>
-        <p>These movements uncover dysfunctional sport movement, patterns, and asymmetry. Screened using a red light, green light, it develops an individualized game-plan to correct and perform these various sport skills.</p>
-        <h3>Stride / Gait Mechanics</h3>
-        <p>Indicator of brain function. Sorting out gap or imbalance with stride is fundamental and priority. This is an at home workout utilizing interval training and an introduction to aerobic training.</p>
       </div>
-      <aside class="what">
-        <h2>FMS Benefits</h2>
-        <p>All movement is downstream from the brain. If the brain reads threat, instability, poor sensory input, poor recovery, or confusion, the body will protect before it performs. Poor visual tracking or not keeping the visual field stable or poor understanding of the tennis kinematic chain, all produce mistimed strikes or awkward footwork.</p>
-        <p>This visual/balance training unlocks natural athleticism, prevents frustration, and ensure that when a racket is put in their hands, they learn advanced tennis strokes in a fraction of the time.</p>
-        <p>This results in brain based drills focusing on gaze and stability. These exercises enhance mental processing speed, visual tracking, and cognitive focus under pressure. All help the young athlete generate more power with more efficiency, and is a game-changer for speed, timing, and consistency. A game changer because vision is the #1 brain input.</p>
-      </aside>
     </section>
-    <h2 class="grid-title" id="fm-title">Fundamental Movements</h2>
+    <h3 class="fm-title" id="fm-title">Fundamental Movements</h3>
     <section class="fm" aria-labelledby="fm-title">
       <figure class="fm-img"><img src="assets/fms-movements.webp" width="724" height="422" alt="The seven Functional Movement Screen tests demonstrated: Deep Squat, Hurdle Step, Inline Lunge, Shoulder Mobility, Active Straight Leg Raise, Stability Push-up and Rotary Stability"></figure>
       <ol class="fm-list">
-          <li><div><h3>Deep Squat</h3><p>Tests total body mechanics, core stability, and hip/ankle mobility.</p></div></li>
-          <li><div><h3>Hurdle Step</h3><p>Challenges stride mechanics and hip/knee/ankle stability.</p></div></li>
-          <li><div><h3>Inline Lunge</h3><p>Tests balance, hip mobility, and spine stabilization.</p></div></li>
-          <li><div><h3>Shoulder Mobility</h3><p>Evaluates upper-body flexibility and shoulder range of motion.</p></div></li>
-          <li><div><h3>Active Straight Leg Raise</h3><p>Tests pelvic stability and hamstring/core flexibility.</p></div></li>
-          <li><div><h3>Trunk Stability Push Up</h3><p>Measures core strength and upper-body stability.</p></div></li>
-          <li><div><h3>Rotary Stability</h3><p>Tests multi-plane core strength, coordination, and weight transfer.</p></div></li>
+          <li><div><h4>Deep Squat</h4><p>Tests total body mechanics, core stability, and hip/ankle mobility.</p></div></li>
+          <li><div><h4>Hurdle Step</h4><p>Challenges stride mechanics and hip/knee/ankle stability.</p></div></li>
+          <li><div><h4>Inline Lunge</h4><p>Tests balance, hip mobility, and spine stabilization.</p></div></li>
+          <li><div><h4>Shoulder Mobility</h4><p>Evaluates upper-body flexibility and shoulder range of motion.</p></div></li>
+          <li><div><h4>Active Straight Leg Raise</h4><p>Tests pelvic stability and hamstring/core flexibility.</p></div></li>
+          <li><div><h4>Trunk Stability Push Up</h4><p>Measures core strength and upper-body stability.</p></div></li>
+          <li><div><h4>Rotary Stability</h4><p>Tests multi-plane core strength, coordination, and weight transfer.</p></div></li>
       </ol>
+    </section>
+    <section class="detail detail-more" aria-label="Sport skills and gait">
+      <div class="detail-main">
+        <h2>Fundamental Sport Movement/Skills</h2>
+        <p>These athletic movements uncover dysfunctional sport movement, patterns, and asymmetry. Screened using a red light, green light, it develops an individualized game-plan to correct and perform these various sport movement/skills.</p>
+        <ul class="skills"><li>Running</li><li>Jumping</li><li>Landing</li><li>Balancing</li><li>Controlling</li><li>Throwing</li><li>Catching</li><li>Kicking</li></ul>
+        <h3>Stride / Gait Mechanics</h3>
+        <p>Sorting out gap or imbalance with stride is fundamental and priority. This is an at home workout utilizing interval training and an introduction to aerobic training.</p>
+      </div>
+    </section>
+    <section class="benefits" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">Sports Applied Neurology</h2>
+      <p>All movement is downstream from the brain. If the brain reads threat, instability, poor sensory input, poor recovery, or confusion, the body will protect before it performs. Poor visual tracking or not keeping the visual field stable or poor understanding of the tennis kinematic chain, all produce mistimed strikes or awkward footwork.</p>
+      <p>This visual/balance training unlocks natural athleticism, prevents frustration, and ensure that when a racket is put in their hands, they learn advanced tennis strokes in a fraction of the time.</p>
+      <p>This results in brain based drills focusing on vision and hand-eye coordination. These exercises enhance mental processing speed, visual tracking, and cognitive focus under pressure. All help the young athlete generate more power with more efficiency, and is a game-changer for speed, timing, and consistency. A game changer because vision is the #1 brain input.</p>
     </section>
   </div>
 </main>
